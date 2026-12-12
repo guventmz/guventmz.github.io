@@ -7,6 +7,7 @@ const media = z.object({
   kind: z.enum(["phone", "portrait", "video", "image"]),
   alt: z.string(),
   caption: z.string().optional(),
+  sound: z.boolean().optional(),
   spec: z.string(),
 });
 

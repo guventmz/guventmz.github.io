@@ -14,14 +14,10 @@ story:
   result: It talks, listens and acts end to end on the phone, with eleven tools, speech on device and 55 tests. Next is a full day of real use, then TestFlight.
 stack: [Swift, SwiftUI, EventKit, AlarmKit, App Intents, WidgetKit, ActivityKit, sherpa-onnx, OpenRouter]
 media:
-  - file: kin/home.jpg
-    kind: phone
-    alt: Kin's home screen on iPhone, a soft blue character with small book, map and weather icons drifting above it, and a field to write or talk to Kin.
-    spec: Portrait iPhone screenshot
   - file: kin/conversation.mp4
     kind: phone
-    alt: Screen recording of a voice conversation with Kin on iPhone.
-    caption: A voice conversation, recorded on the phone.
+    alt: Screen recording of a voice conversation with Kin on iPhone. I ask it to put surfing on my calendar for Saturday at 8 and remind me Friday evening to pack; it does both, remembers that I like to surf early, and the chat shows each tool it used.
+    sound: true
     spec: Portrait iPhone screen recording, 20–40 s, with sound off
   - file: kin/morning.mp4
     kind: phone

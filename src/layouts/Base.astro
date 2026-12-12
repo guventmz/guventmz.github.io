@@ -68,6 +68,22 @@ const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, "")}/og.png`,
         );
         videos.forEach((v) => seen.observe(v));
       }
+
+      for (const button of document.querySelectorAll<HTMLButtonElement>("[data-sound]")) {
+        const video = button.closest("figure")?.querySelector("video");
+        const label = button.querySelector("span");
+        if (!video || !label) continue;
+        button.addEventListener("click", () => {
+          const on = video.muted;
+          video.muted = !on;
+          if (on) {
+            video.currentTime = 0;
+            video.play().catch(() => {});
+          }
+          button.setAttribute("aria-pressed", String(on));
+          label.textContent = on ? "Sound on" : "Play with sound";
+        });
+      }
     </script>
   </body>
 </html>
