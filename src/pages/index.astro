@@ -1,6 +1,7 @@
 ---
 import { existsSync } from "node:fs";
 import { getCollection } from "astro:content";
+import ContactIcon from "../components/ContactIcon.astro";
 import Figure from "../components/Figure.astro";
 import FigureStyle from "../components/FigureStyle.astro";
 import Project from "../components/Project.astro";
@@ -42,7 +43,7 @@ const index = [
         </ol>
       </nav>
       <ul class="contact">
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {links.map((l) => <li><a href={l.href} aria-label={l.label} title={l.label}><ContactIcon name={l.label} /></a></li>)}
       </ul>
     </aside>
 
@@ -51,7 +52,7 @@ const index = [
         <a href={`${base}/`} class="name">{site.name}</a>
         <nav aria-label="Contact">
           <ul>
-            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            {links.map((l) => <li><a href={l.href} aria-label={l.label} title={l.label}><ContactIcon name={l.label} /></a></li>)}
           </ul>
         </nav>
       </header>
@@ -207,14 +208,17 @@ const index = [
   }
 
   .contact {
-    margin-top: auto !important;
-    display: grid;
-    gap: 2px;
+    margin: auto 0 0 -13px !important;
+    display: flex;
     font-size: var(--meta);
   }
 
   .contact a,
   .top nav a {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 44px;
     color: var(--ink-50);
     text-decoration: none;
   }
@@ -229,13 +233,12 @@ const index = [
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    padding-block: 20px;
+    padding-block: 8px;
   }
 
   .top ul {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px 18px;
+    margin-right: -13px;
   }
 
   .intro {
