@@ -16,6 +16,7 @@ const projects = defineCollection({
     order: z.number(),
     title: z.string(),
     short: z.string().optional(),
+    demo: z.string().optional(),
     summary: z.string(),
     status: z.string(),
     live: z.boolean().default(false),

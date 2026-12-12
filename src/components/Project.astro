@@ -57,6 +57,7 @@ const story = [
             )}
           </div>
         )}
+        {data.demo && <p class="demo">{data.demo}</p>}
       </div>
     )
   }
@@ -164,6 +165,14 @@ const story = [
 
   .stage {
     margin-top: 16px;
+  }
+
+  .demo {
+    position: relative;
+    margin: 28px 0 0;
+    max-width: 36em;
+    color: var(--ink-65);
+    text-wrap: pretty;
   }
 
   .plate > div {
