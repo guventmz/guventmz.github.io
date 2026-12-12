@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B · Chapters</title>
+<style>
+  :root {
+    --ground: #0e0d0b; --ink: #efe9df; --accent: #f2643a;
+    --i80: rgb(239 233 223 / .8); --i60: rgb(239 233 223 / .6); --i45: rgb(239 233 223 / .45); --i20: rgb(239 233 223 / .2); --i08: rgb(239 233 223 / .08);
+    --serif: ui-serif, "New York", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --pad: clamp(22px, 5vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  p, h1, h2, h3 { margin: 0; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--pad); }
+
+  .top { display: flex; justify-content: space-between; padding-block: 22px; font-size: 13px; color: var(--i60); }
+  .top b { color: var(--ink); font-weight: 600; }
+  .top nav { display: flex; gap: 20px; }
+
+  .intro { padding-block: clamp(64px, 14vh, 160px) clamp(80px, 14vh, 140px); display: grid; gap: 28px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 1.2rem + 4.6vw, 4.75rem); line-height: 1.02; letter-spacing: -.02em; max-width: 13em; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .intro p { font-size: 17px; color: var(--i60); max-width: 30em; }
+
+  .toc { display: grid; gap: 0; border-top: 1px solid var(--i08); }
+  .toc a { display: grid; grid-template-columns: 56px 1fr auto; padding: 16px 0; border-bottom: 1px solid var(--i08); text-decoration: none; color: var(--i80); align-items: baseline; }
+  .toc a span:first-child { font-size: 13px; color: var(--i45); font-variant-numeric: tabular-nums; }
+  .toc a span:last-child { font-size: 13px; color: var(--i45); }
+  .toc a:hover { color: var(--ink); }
+
+  .chapter { padding-top: clamp(120px, 16vw, 200px); }
+  .opener { display: grid; gap: 24px; align-items: end; }
+  @media (min-width: 900px) { .opener { grid-template-columns: 200px 1fr; } }
+  .big { font-family: var(--serif); font-size: clamp(4rem, 2rem + 8vw, 9rem); line-height: .8; font-weight: 300; color: var(--i20); font-variant-numeric: tabular-nums; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem); line-height: 1; letter-spacing: -.02em; }
+  .lede { font-family: var(--serif); font-size: clamp(1.25rem, 1rem + .8vw, 1.6rem); line-height: 1.35; color: var(--i80); max-width: 26em; margin-top: 18px; text-wrap: pretty; }
+  .status { font-size: 13px; color: var(--i45); margin-top: 14px; display: flex; gap: 8px; align-items: center; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--i20); }
+  .dot.live { background: var(--accent); }
+
+  .plate { margin: 72px 0 56px; padding: clamp(32px, 6vw, 80px) 0; display: grid; place-items: center; }
+  .plate > div { width: min(100%, 760px); }
+  .plate.narrow > div { width: min(100%, 420px); }
+  .plate figcaption { margin-top: 20px; font-size: 13px; color: var(--i45); justify-self: start; width: min(100%, 760px); }
+
+  .cols { display: grid; gap: 32px; }
+  @media (min-width: 900px) { .cols { grid-template-columns: 200px repeat(3, 1fr); gap: 40px; } }
+  .cols .stat { font-family: var(--serif); font-size: 2rem; line-height: 1.05; }
+  .stat small { display: block; font-family: var(--sans); font-size: 13px; color: var(--i45); margin-top: 8px; line-height: 1.4; }
+  .cols h3 { font-size: 13px; font-weight: 400; color: var(--i45); margin-bottom: 6px; }
+  .cols p { font-size: 15px; color: var(--i80); }
+
+  .shelf { padding-top: clamp(140px, 18vw, 220px); }
+  .shelf h2 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); margin-bottom: 56px; }
+  .shelf-grid { display: grid; gap: 64px; }
+  @media (min-width: 900px) { .shelf-grid { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+  .shelf-grid [data-fig] { margin-bottom: 24px; max-width: 260px; }
+  .shelf-grid h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.15; margin-bottom: 10px; }
+  .shelf-grid p { font-size: 15px; color: var(--i80); }
+  .shelf-grid .m { font-size: 13px; color: var(--i45); margin-top: 10px; }
+
+  .numbers { display: grid; gap: 40px; padding-bottom: 160px; }
+  @media (min-width: 900px) { .numbers { grid-template-columns: repeat(3, 1fr); } }
+  .numbers b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem); line-height: 1; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+  .numbers p { font-size: 15px; color: var(--i80); max-width: 22em; }
+</style>
+</head>
+<body>
+<header class="wrap top"><b>Güven Temiz</b><nav><span>Email</span><span>GitHub</span><span>LinkedIn</span></nav></header>
+
+<section class="wrap intro">
+  <h1>I build AI tools people use every day, and the <em>data systems</em> underneath them.</h1>
+  <p>Software and data engineer in Istanbul. Five years at Insider; lately agents, on-device ML and native iOS.</p>
+  <nav class="toc" aria-label="Work">
+    <a href="#kin"><span>01</span><span>Kin, a voice agent for iPhone</span><span>In development</span></a>
+    <a href="#desk"><span>02</span><span>A self-serve data assistant</span><span>In production</span></a>
+    <a href="#popout"><span>03</span><span>Popout, a camera that edits</span><span>Ready for release</span></a>
+  </nav>
+</section>
+
+<article class="wrap chapter" id="kin">
+  <div class="opener">
+    <p class="big">01</p>
+    <div>
+      <h2>Kin</h2>
+      <p class="lede">A personal AI agent for iPhone that talks first. It asks for your day in the morning and holds you to it by evening.</p>
+      <p class="status"><span class="dot"></span>In development · 2026</p>
+    </div>
+  </div>
+  <figure class="plate"><div data-fig="kin"></div><figcaption>The loop: speech in, tools on the phone, speech out.</figcaption></figure>
+  <div class="cols">
+    <p class="stat">407<small>commits in the first ten days</small></p>
+    <div><h3>Problem</h3><p>Assistants wait to be asked. The things I meant to do slipped because nothing came back to ask.</p></div>
+    <div><h3>What I built</h3><p>A native agent that remembers, turns promises into commitments, writes to the calendar and checks in on its own.</p></div>
+    <div><h3>The hard part</h3><p>Voice that feels like talking: sentence-by-sentence on-device speech you can interrupt, timed stage by stage.</p></div>
+  </div>
+</article>
+
+<article class="wrap chapter" id="desk">
+  <div class="opener">
+    <p class="big">02</p>
+    <div>
+      <h2>Self-serve data assistant</h2>
+      <p class="lede">Business teams ask for data in plain language and get a governed dataset they can save, schedule and export.</p>
+      <p class="status"><span class="dot live"></span>In production, used daily · 2026</p>
+    </div>
+  </div>
+  <figure class="plate narrow"><div data-fig="desk"></div></figure>
+  <div class="cols">
+    <p class="stat">2 paths<small>one with no model at all</small></p>
+    <div><h3>Problem</h3><p>Every one-off dataset was a ticket to the data team, and the same numbers were rebuilt by hand.</p></div>
+    <div><h3>What I built</h3><p>I proposed it, built it alone and run it. Nobody sees SQL or table names.</p></div>
+    <div><h3>Result</h3><p>Used daily by several departments. Requests that were tickets are now self-serve.</p></div>
+  </div>
+</article>
+
+<article class="wrap chapter" id="popout">
+  <div class="opener">
+    <p class="big">03</p>
+    <div>
+      <h2>Popout</h2>
+      <p class="lede">Film moments from the Lock Screen. Each evening the phone cuts the day into a short vertical film, on device.</p>
+      <p class="status"><span class="dot"></span>Ready for release · 2026</p>
+    </div>
+  </div>
+  <figure class="plate"><div data-fig="popout"></div><figcaption>Every frame is scored; the best window is kept and cut on the beat.</figcaption></figure>
+  <div class="cols">
+    <p class="stat">5 signals<small>scored per frame by Vision</small></p>
+    <div><h3>Problem</h3><p>I came back from trips with dozens of clips and never edited any of them.</p></div>
+    <div><h3>What I built</h3><p>A Lock Screen camera recording both cameras, and an editor that picks the best seconds and cuts to music.</p></div>
+    <div><h3>Result</h3><p>Release-ready. Nothing leaves the phone. It edits real footage; nothing is generated.</p></div>
+  </div>
+</article>
+
+<section class="wrap shelf">
+  <h2>Experiments</h2>
+  <div class="shelf-grid">
+    <div><div data-fig="sms"></div><h3>Turkish SMS filter</h3><p>Fine-tuned BERT on 600 labelled messages, F1 61.9% → 97.4%, distilled to 3 MB for an iOS filter.</p><p class="m">On my phone daily</p></div>
+    <div><div data-fig="radar"></div><h3>Opportunity Radar</h3><p>A cheap model answers 19 questions per post, code decides, an LLM only sees the doubtful ones.</p><p class="m">Running daily</p></div>
+    <div><div data-fig="kompass"></div><h3>Kompass</h3><p>Legal search over 1,640 court decisions, dense and keyword fused by rank, measured with an eval harness.</p><p class="m">Parked</p></div>
+  </div>
+</section>
+
+<section class="wrap shelf">
+  <h2>At Insider, since 2021</h2>
+  <div class="numbers">
+    <div><b>172 s → 0.4 s</b><p>The heaviest view after I moved analytics from Dremio to Snowflake.</p></div>
+    <div><b>34</b><p>New data domains in one quarter, against a goal of ten, on a new Airflow platform.</p></div>
+    <div><b>3</b><p>MCP servers, plus five Claude Code plugins the data team uses daily.</p></div>
+  </div>
+</section>
+<script src="figures.js?v=2"></script>
+</body>
+</html>

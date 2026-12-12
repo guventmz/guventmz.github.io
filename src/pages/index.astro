@@ -1,0 +1,367 @@
+---
+import { existsSync } from "node:fs";
+import { getCollection } from "astro:content";
+import Figure from "../components/Figure.astro";
+import FigureStyle from "../components/FigureStyle.astro";
+import Project from "../components/Project.astro";
+import Base from "../layouts/Base.astro";
+import { site, work } from "../data/site";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const experiments = (await getCollection("experiments")).sort((a, b) => a.data.order - b.data.order);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const links = [
+  { label: "Email", href: `mailto:${site.email}` },
+  ...site.links.filter((l) => l.href),
+  ...(existsSync("public/cv.pdf") ? [{ label: "CV", href: `${base}${site.cv}` }] : []),
+];
+const index = [
+  ...projects.map((p) => ({ id: p.id, number: String(p.data.order).padStart(2, "0"), label: p.data.short ?? p.data.title })),
+  { id: "experiments", number: "", label: "Experiments" },
+  { id: "day-job", number: "", label: `At ${work.employer}` },
+];
+---
+
+<Base>
+  <FigureStyle />
+  <div class="shell">
+    <aside class="rail">
+      <a href={`${base}/`} class="name">{site.name}</a>
+      <nav aria-label="Sections">
+        <ol>
+          {
+            index.map((item) => (
+              <li>
+                <a href={`#${item.id}`} data-section={item.id}>
+                  <span>{item.number}</span>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <ul class="contact">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </aside>
+
+    <div class="content">
+      <header class="top">
+        <a href={`${base}/`} class="name">{site.name}</a>
+        <nav aria-label="Contact">
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          </ul>
+        </nav>
+      </header>
+
+      <section class="intro" aria-labelledby="intro">
+        <h1 id="intro">I build AI tools people use every day, and the data systems underneath them.</h1>
+        <p>
+          Software and data engineer in {site.place}. Five years at {work.employer} on data platforms
+          and internal tools; lately AI agents, on-device ML and native iOS apps.
+        </p>
+      </section>
+
+      <main id="work">
+        <div class="projects">
+          {projects.map((p) => <Project project={p} />)}
+        </div>
+
+        <section id="experiments" class="list" aria-labelledby="experiments-title">
+          <h2 id="experiments-title">Experiments</h2>
+          <ul class="experiments">
+            {
+              experiments.map(({ data }) => (
+                <li>
+                  <Figure kind={data.figure} />
+                  <h3>{data.title}</h3>
+                  <p>{data.summary}</p>
+                  <p class="meta">
+                    {data.status} · {data.stack.join(" · ")}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section id="day-job" class="list" aria-labelledby="day-job-title">
+          <h2 id="day-job-title">At {work.employer}, since {work.since}</h2>
+          <ul class="jobs">
+            {
+              work.items.map((item) => (
+                <li>
+                  <p class="figure">{item.figure}</p>
+                  <p>{item.text}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </main>
+
+      <footer>
+        <p class="ask">
+          Hiring for AI tools, applied AI or data? <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+        <p class="meta">Built with Astro. No tracking.</p>
+      </footer>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".rail [data-section]")];
+  const sections = links
+    .map((l) => document.getElementById(l.dataset.section ?? ""))
+    .filter((s): s is HTMLElement => Boolean(s));
+  const mark = (id: string) => {
+    for (const l of links) {
+      if (l.dataset.section === id) l.setAttribute("aria-current", "true");
+      else l.removeAttribute("aria-current");
+    }
+  };
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) if (e.isIntersecting) mark(e.target.id);
+    },
+    { rootMargin: "-40% 0px -55% 0px" },
+  );
+  sections.forEach((s) => seen.observe(s));
+</script>
+
+<style>
+  .shell {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    display: grid;
+  }
+
+  @media (min-width: 1080px) {
+    .shell {
+      grid-template-columns: 168px minmax(0, 1fr);
+      column-gap: 72px;
+    }
+  }
+
+  .rail {
+    display: none;
+  }
+
+  @media (min-width: 1080px) {
+    .rail {
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding-block: 24px 28px;
+    }
+
+    .top {
+      display: none !important;
+    }
+  }
+
+  .name {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .rail ol,
+  .rail ul,
+  .top ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .rail ol {
+    margin-top: 56px;
+    display: grid;
+    gap: 2px;
+    font-size: var(--meta);
+  }
+
+  .rail ol a {
+    display: flex;
+    gap: 10px;
+    padding-block: 4px;
+    text-decoration: none;
+    color: var(--ink-50);
+  }
+
+  .rail ol a span {
+    width: 18px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rail ol a:hover,
+  .rail ol a[aria-current] {
+    color: var(--ink);
+  }
+
+  .contact {
+    margin-top: auto !important;
+    display: grid;
+    gap: 2px;
+    font-size: var(--meta);
+  }
+
+  .contact a,
+  .top nav a {
+    color: var(--ink-50);
+    text-decoration: none;
+  }
+
+  .contact a:hover,
+  .top nav a:hover {
+    color: var(--ink);
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 20px;
+  }
+
+  .top ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+
+  .intro {
+    padding-block: clamp(48px, 12vh, 140px) clamp(64px, 11vh, 120px);
+  }
+
+  h1 {
+    margin: 0;
+    max-width: 16em;
+    font-size: var(--display);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  .intro p {
+    margin: 22px 0 0;
+    max-width: 32em;
+    font-size: var(--title);
+    line-height: 1.5;
+    color: var(--ink-65);
+    text-wrap: pretty;
+  }
+
+  .projects {
+    display: grid;
+    gap: clamp(120px, 14vw, 180px);
+  }
+
+  .list {
+    margin-top: clamp(140px, 16vw, 200px);
+  }
+
+  .list h2 {
+    margin: 0 0 36px;
+    font-size: var(--meta);
+    font-weight: 400;
+    color: var(--ink-50);
+  }
+
+  .list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .experiments {
+    display: grid;
+    gap: 56px;
+  }
+
+  @media (min-width: 900px) {
+    .experiments {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px;
+    }
+  }
+
+  .experiments :global(.fig) {
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: var(--body);
+    font-weight: 600;
+  }
+
+  .experiments p,
+  .jobs p {
+    margin: 0;
+    color: var(--ink-80);
+    text-wrap: pretty;
+  }
+
+  .experiments .meta {
+    margin-top: 10px;
+    font-size: var(--meta);
+    color: var(--ink-50);
+  }
+
+  .jobs {
+    display: grid;
+    gap: 28px;
+    max-width: 880px;
+  }
+
+  .jobs li {
+    display: grid;
+    gap: 4px 40px;
+  }
+
+  @media (min-width: 720px) {
+    .jobs li {
+      grid-template-columns: 180px minmax(0, 1fr);
+    }
+  }
+
+  .jobs .figure {
+    font-size: var(--title);
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  footer {
+    margin-top: clamp(140px, 16vw, 200px);
+    padding-bottom: 56px;
+    display: grid;
+    gap: 20px;
+  }
+
+  .ask {
+    margin: 0;
+    font-size: var(--title);
+    color: var(--ink-65);
+  }
+
+  .ask a {
+    color: var(--ink);
+  }
+
+  footer .meta {
+    margin: 0;
+    font-size: var(--meta);
+    color: var(--ink-50);
+  }
+</style>

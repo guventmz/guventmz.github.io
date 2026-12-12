@@ -1,0 +1,31 @@
+---
+import Traveller from "./Traveller.astro";
+
+const left = "M180 38 C180 72 90 64 90 98 L90 222 C90 258 180 246 180 280 L180 402";
+const right = "M180 38 C180 72 270 64 270 98 L270 222 C270 258 180 246 180 280 L180 402";
+---
+
+<svg
+  class="fig"
+  viewBox="0 0 360 440"
+  role="img"
+  aria-label="A recurring report uses a vetted SQL template with no model; a new question goes to a text-to-SQL agent. Both pass the same per-domain permission check before the warehouse, and the result can be viewed, saved, scheduled or exported."
+>
+  <path class="ln" d={left}></path>
+  <path class="ln" d={right}></path>
+  <path id="dd-left" class="route" d={left}></path>
+  <path id="dd-right" class="route" d={right}></path>
+  <Traveller path="dd-left" dur="7s" />
+  <Traveller path="dd-right" dur="7s" begin="3.5s" />
+  <text x="180" y="26" class="b mid">A business user</text>
+  <text x="90" y="122" class="m mid">Recurring report</text>
+  <text x="90" y="168" class="b mid">Vetted SQL template</text>
+  <text x="90" y="187" class="m mid">exact, no model</text>
+  <text x="270" y="122" class="m mid">New question</text>
+  <text x="270" y="168" class="b mid">Text-to-SQL agent</text>
+  <text x="270" y="187" class="m mid">LangGraph, one domain</text>
+  <text x="180" y="300" class="b mid">Permission check</text>
+  <text x="180" y="319" class="m mid">per domain, audited</text>
+  <text x="180" y="364" class="b mid">Warehouse</text>
+  <text x="180" y="426" class="mid">View · save · schedule · export</text>
+</svg>

@@ -1,0 +1,53 @@
+---
+import Traveller from "./Traveller.astro";
+
+const wide =
+  "M60 120 H330 C392 120 420 62 474 62 V176 C420 176 392 120 330 120 V222 C220 262 70 250 60 132";
+const tall =
+  "M90 30 V200 C140 200 160 156 200 156 V284 C160 284 140 200 90 200 V420 C-6 400 -6 70 76 32";
+const tools = ["remember · forget", "commit · follow up", "reminders · events", "alarms", "web search"];
+const label =
+  "Kin's loop: you speak, the phone transcribes on device, the model calls tools for up to four rounds, then Kin answers in an on-device voice.";
+---
+
+<svg class="fig fig-wide" viewBox="0 0 640 270" role="img" aria-label={label}>
+  <path class="ln" d="M60 120 H330"></path>
+  <path class="ln" d="M330 120 C392 120 420 62 474 62"></path>
+  <path class="ln" d="M474 176 C420 176 392 120 330 120"></path>
+  <path class="ln" d="M474 52 V186"></path>
+  <path class="ln" d="M330 120 V222"></path>
+  <path class="ln" d="M330 222 C220 262 70 250 60 132"></path>
+  <path id="kin-wide" class="route" d={wide}></path>
+  <Traveller path="kin-wide" dur="9s" />
+  <text x="60" y="124" class="b mid">You</text>
+  <text x="190" y="116" class="b mid">Transcript</text>
+  <text x="190" y="134" class="m mid">on device</text>
+  <text x="330" y="116" class="b mid">Model</text>
+  <text x="330" y="134" class="m mid">any backend</text>
+  <text x="446" y="124" class="m mid">up to 4 rounds</text>
+  {tools.map((tool, i) => <text x="490" y={66 + i * 28}>{tool}</text>)}
+  <text x="330" y="226" class="b mid">Voice</text>
+  <text x="330" y="244" class="m mid">on device, interruptible</text>
+  <text x="150" y="258" class="m mid">speaks first at check-ins</text>
+</svg>
+
+<svg class="fig fig-tall" viewBox="0 0 340 480" role="img" aria-label={label}>
+  <path class="ln" d="M90 30 V200"></path>
+  <path class="ln" d="M90 200 C140 200 160 156 200 156"></path>
+  <path class="ln" d="M200 284 C160 284 140 200 90 200"></path>
+  <path class="ln" d="M200 146 V294"></path>
+  <path class="ln" d="M90 200 V420"></path>
+  <path class="ln" d="M90 420 C-6 400 -6 70 76 32"></path>
+  <path id="kin-tall" class="route" d={tall}></path>
+  <Traveller path="kin-tall" dur="9s" />
+  <text x="90" y="34" class="b mid">You</text>
+  <text x="90" y="106" class="b mid">Transcript</text>
+  <text x="90" y="124" class="m mid">on device</text>
+  <text x="90" y="196" class="b mid">Model</text>
+  <text x="90" y="214" class="m mid">any backend</text>
+  <text x="158" y="226" class="m mid">4 rounds</text>
+  {tools.map((tool, i) => <text x="212" y={160 + i * 30}>{tool}</text>)}
+  <text x="90" y="424" class="b mid">Voice</text>
+  <text x="90" y="442" class="m mid">on device, interruptible</text>
+  <text x="90" y="470" class="m mid">speaks first at check-ins</text>
+</svg>

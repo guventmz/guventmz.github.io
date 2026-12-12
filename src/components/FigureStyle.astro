@@ -1,0 +1,88 @@
+<style is:global>
+  .fig {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    color: var(--ink);
+  }
+
+  .fig .ln {
+    fill: none;
+    stroke: currentColor;
+    stroke-opacity: 0.2;
+    stroke-width: 1;
+  }
+
+  .fig .route {
+    fill: none;
+    stroke: none;
+  }
+
+  .fig text {
+    fill: currentColor;
+    font-size: 13px;
+    paint-order: stroke;
+    stroke: var(--ground);
+    stroke-width: 8px;
+    stroke-linejoin: round;
+  }
+
+  .fig .b {
+    font-weight: 600;
+  }
+
+  .fig .m {
+    font-size: 11px;
+    fill-opacity: 0.55;
+  }
+
+  .fig .mid {
+    text-anchor: middle;
+  }
+
+  .fig .end {
+    text-anchor: end;
+  }
+
+  .fig .acc,
+  .fig text.acc {
+    fill: var(--accent);
+  }
+
+  .fig .accs {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+
+  .fig .ink {
+    fill: currentColor;
+    fill-opacity: 0.7;
+  }
+
+  .fig .dim {
+    fill: currentColor;
+    fill-opacity: 0.25;
+  }
+
+  .fig-wide {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .fig-wide {
+      display: block;
+    }
+
+    .fig-tall {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fig .mv {
+      display: none;
+    }
+  }
+</style>

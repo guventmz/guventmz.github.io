@@ -1,0 +1,171 @@
+---
+import { Image, getImage } from "astro:assets";
+import { image, poster, showPlaceholders, videoUrl } from "../lib/media";
+
+interface Props {
+  item: {
+    file: string;
+    kind: "phone" | "portrait" | "video" | "image";
+    alt: string;
+    caption?: string;
+    spec: string;
+  };
+  size?: "large" | "small";
+}
+
+const { item, size = "large" } = Astro.props;
+const video = videoUrl(item.file);
+const still = image(item.file);
+const coverSource = poster(item.file);
+const cover = coverSource
+  ? await getImage({ src: coverSource, width: Math.min(coverSource.width, 960), format: "webp" })
+  : undefined;
+const ready = Boolean(video ?? still);
+const shape = `shape-${item.kind}`;
+---
+
+{
+  ready && (
+    <figure class:list={["media", shape, size]}>
+      <div class="screen">
+        {video ? (
+          <video
+            data-autoplay
+            muted
+            loop
+            playsinline
+            preload={cover ? "none" : "metadata"}
+            poster={cover?.src}
+            aria-label={item.alt}
+          >
+            <source src={video} type="video/mp4" />
+          </video>
+        ) : (
+          still && (
+            <Image
+              src={still}
+              alt={item.alt}
+              widths={[480, 960, 1440]}
+              sizes="(min-width: 960px) 50vw, 100vw"
+              loading="lazy"
+            />
+          )
+        )}
+      </div>
+      {item.caption && <figcaption>{item.caption}</figcaption>}
+    </figure>
+  )
+}
+
+{
+  !ready && showPlaceholders && (
+    <figure class:list={["media", "placeholder", shape, size]}>
+      <div class="screen">
+        <p>
+          <span>src/media/{item.file}</span>
+          <span>{item.spec}</span>
+        </p>
+      </div>
+      {item.caption && <figcaption>{item.caption}</figcaption>}
+    </figure>
+  )
+}
+
+<style>
+  .media {
+    margin: 0;
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+  }
+
+  .screen {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--ground-2);
+  }
+
+  .screen :is(video, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    font-size: var(--meta);
+    color: var(--ink-50);
+    justify-self: start;
+  }
+
+  .shape-phone .screen {
+    aspect-ratio: 1179 / 2556;
+    border-radius: 13% / 6%;
+    box-shadow:
+      0 0 0 7px #050505,
+      0 0 0 8px rgb(236 231 223 / 0.12);
+  }
+
+  .shape-phone.large {
+    width: min(100%, 272px);
+  }
+
+  @media (min-width: 640px) {
+    .shape-phone.large {
+      width: 320px;
+    }
+  }
+
+  .shape-phone.small {
+    width: 100%;
+  }
+
+  .shape-phone figcaption,
+  .shape-portrait figcaption {
+    justify-self: center;
+  }
+
+  .shape-phone {
+    padding: 8px;
+  }
+
+  .shape-portrait .screen {
+    aspect-ratio: 9 / 16;
+    border-radius: 6px;
+  }
+
+  .shape-video .screen,
+  .shape-image .screen {
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+  }
+
+  .placeholder .screen {
+    display: grid;
+    place-items: center;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgb(236 231 223 / 0.04) 0 1px,
+      transparent 1px 10px
+    );
+    outline: 1px dashed rgb(236 231 223 / 0.18);
+    outline-offset: -1px;
+  }
+
+  .placeholder p {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 16px;
+    text-align: center;
+    font-size: var(--meta);
+    color: var(--ink-50);
+  }
+
+  .placeholder p span:first-child {
+    color: var(--accent);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    word-break: break-all;
+  }
+</style>

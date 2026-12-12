@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A · Refined</title>
+<style>
+  :root {
+    --ground: #0f0e0c; --ink: #ece7df; --accent: #f2643a;
+    --i80: rgb(236 231 223 / .8); --i65: rgb(236 231 223 / .65); --i50: rgb(236 231 223 / .5); --i30: rgb(236 231 223 / .3); --i10: rgb(236 231 223 / .1);
+    --display: clamp(2rem, 1.2rem + 3.2vw, 3.25rem); --title: 1.1875rem; --body: 1rem; --meta: .8125rem;
+    --pad: clamp(22px, 5vw, 48px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--i30); }
+  p, h1, h2, h3, dl, dd { margin: 0; }
+
+  .shell { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); display: grid; gap: 0 64px; }
+  @media (min-width: 1040px) { .shell { grid-template-columns: 180px minmax(0, 1fr); } }
+
+  .rail { display: none; }
+  @media (min-width: 1040px) {
+    .rail { display: block; position: sticky; top: 0; height: 100vh; padding: 28px 0; }
+    .rail .name { font-weight: 600; text-decoration: none; }
+    .rail ol { list-style: none; padding: 0; margin: 56px 0 0; display: grid; gap: 10px; font-size: var(--meta); }
+    .rail li a { text-decoration: none; color: var(--i50); display: flex; gap: 10px; transition: color .2s; }
+    .rail li a span { font-variant-numeric: tabular-nums; width: 18px; }
+    .rail li a.on, .rail li a:hover { color: var(--ink); }
+    .rail .contact { position: absolute; bottom: 28px; display: grid; gap: 4px; font-size: var(--meta); color: var(--i50); }
+    .rail .contact a { text-decoration: none; }
+  }
+
+  .mobile-top { display: flex; justify-content: space-between; padding: 20px 0; font-weight: 600; }
+  .mobile-top span { font-weight: 400; color: var(--i65); }
+  @media (min-width: 1040px) { .mobile-top { display: none; } }
+
+  .intro { padding: clamp(48px, 12vh, 140px) 0 clamp(72px, 12vh, 120px); }
+  h1 { font-size: var(--display); line-height: 1.08; letter-spacing: -.028em; font-weight: 600; max-width: 16em; text-wrap: balance; }
+  .intro p { margin-top: 22px; font-size: var(--title); color: var(--i65); max-width: 32em; }
+
+  .project { padding: 32px 0 clamp(120px, 14vw, 180px); }
+  .head { display: grid; gap: 10px; max-width: 40em; }
+  .num { font-size: var(--meta); color: var(--i50); font-variant-numeric: tabular-nums; }
+  h2 { font-size: var(--display); line-height: 1.05; letter-spacing: -.028em; font-weight: 600; }
+  .status { display: flex; gap: 8px; align-items: center; font-size: var(--meta); color: var(--i50); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--i30); }
+  .dot.live { background: var(--accent); }
+  .summary { font-size: var(--title); color: var(--i80); line-height: 1.45; margin-top: 6px; }
+
+  .stage { margin: 56px 0; padding: 48px 0; position: relative; }
+  .stage::before { content: ""; position: absolute; inset: 0 calc(var(--pad) * -1); background: radial-gradient(60% 70% at 50% 50%, rgb(242 100 58 / .05), transparent 70%); pointer-events: none; }
+  .stage > div { max-width: 720px; margin: 0 auto; position: relative; }
+  .stage.narrow > div { max-width: 420px; }
+
+  .facts { display: grid; gap: 28px 48px; max-width: 880px; }
+  @media (min-width: 720px) { .facts { grid-template-columns: 1fr 1fr; } }
+  dt { font-size: var(--meta); color: var(--i50); margin-bottom: 4px; }
+  dd { color: var(--i80); font-size: 15px; line-height: 1.6; }
+  .foot { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; font-size: var(--meta); color: var(--i50); }
+  .foot b { color: var(--ink); font-weight: 600; font-size: var(--body); }
+
+  .label { font-size: var(--meta); color: var(--i50); margin-bottom: 36px; }
+  .exps { display: grid; gap: 56px; padding-bottom: 140px; }
+  @media (min-width: 900px) { .exps { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+  .exp [data-fig] { max-width: 240px; margin-bottom: 20px; }
+  .exp h3 { font-size: var(--body); font-weight: 600; margin-bottom: 6px; }
+  .exp p { font-size: 15px; color: var(--i80); }
+  .exp .m { font-size: var(--meta); color: var(--i50); margin-top: 10px; }
+
+  .jobs { display: grid; gap: 28px; padding-bottom: 160px; max-width: 880px; }
+  .job { display: grid; gap: 4px 40px; }
+  @media (min-width: 720px) { .job { grid-template-columns: 180px 1fr; } }
+  .job b { font-size: var(--title); font-variant-numeric: tabular-nums; }
+  .job p { color: var(--i80); font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="name" href="#">Güven Temiz</a>
+    <ol>
+      <li><a href="#kin" class="on"><span>01</span>Kin</a></li>
+      <li><a href="#desk"><span>02</span>Data assistant</a></li>
+      <li><a href="#popout"><span>03</span>Popout</a></li>
+      <li><a href="#exp"><span></span>Experiments</a></li>
+      <li><a href="#job"><span></span>At Insider</a></li>
+    </ol>
+    <div class="contact"><a href="#">Email</a><a href="#">GitHub</a><a href="#">LinkedIn</a></div>
+  </aside>
+
+  <main>
+    <div class="mobile-top">Güven Temiz <span>Email</span></div>
+    <section class="intro">
+      <h1>I build AI tools people use every day, and the data systems underneath them.</h1>
+      <p>Software and data engineer in Istanbul. Five years at Insider on data platforms and internal tools; lately AI agents, on-device ML and native iOS apps.</p>
+    </section>
+
+    <article class="project" id="kin">
+      <div class="head">
+        <p class="num">01</p>
+        <h2>Kin</h2>
+        <p class="status"><span class="dot"></span>In development · 2026</p>
+        <p class="summary">A personal AI agent for iPhone that talks first. It asks for your day in the morning and holds you to it by evening.</p>
+      </div>
+      <div class="stage"><div data-fig="kin"></div></div>
+      <dl class="facts">
+        <div><dt>Problem</dt><dd>Assistants wait to be asked. The things I meant to do slipped because nothing came back to ask about them.</dd></div>
+        <div><dt>What I built</dt><dd>A native SwiftUI agent you talk to. It remembers, turns promises into commitments, writes to your calendar and checks in on its own.</dd></div>
+        <div><dt>The hard part</dt><dd>Voice that feels like conversation: replies stream sentence by sentence into on-device speech, and you can interrupt.</dd></div>
+        <div><dt>Result</dt><dd>About 28k lines of Swift and 400 commits in ten days, heading to TestFlight.</dd></div>
+      </dl>
+      <div class="foot"><b>How it works +</b><span>Swift · SwiftUI · EventKit · AlarmKit · App Intents · sherpa-onnx</span></div>
+    </article>
+
+    <article class="project" id="desk">
+      <div class="head">
+        <p class="num">02</p>
+        <h2>Self-serve data assistant</h2>
+        <p class="status"><span class="dot live"></span>In production, used daily · 2026</p>
+        <p class="summary">Business teams ask for data in plain language and get a governed dataset they can save, schedule and export.</p>
+      </div>
+      <div class="stage narrow"><div data-fig="desk"></div></div>
+      <dl class="facts">
+        <div><dt>Problem</dt><dd>Every one-off dataset was a ticket to the data team, and the same numbers were rebuilt by hand.</dd></div>
+        <div><dt>What I built</dt><dd>I proposed it, built it alone and run it in production. Nobody sees SQL or table names.</dd></div>
+        <div><dt>The hard part</dt><dd>Being right, not just fluent. Recurring reports never touch a model; only new questions go to the agent.</dd></div>
+        <div><dt>Result</dt><dd>Used daily by several departments. Requests that were tickets are now self-serve.</dd></div>
+      </dl>
+      <div class="foot"><b>How it works +</b><span>Python · FastAPI · LangGraph · PostgreSQL · React</span></div>
+    </article>
+
+    <article class="project" id="popout">
+      <div class="head">
+        <p class="num">03</p>
+        <h2>Popout</h2>
+        <p class="status"><span class="dot"></span>Ready for release · 2026</p>
+        <p class="summary">Film moments from the Lock Screen. Each evening the phone cuts the day into a short vertical film, on device.</p>
+      </div>
+      <div class="stage"><div data-fig="popout"></div></div>
+      <dl class="facts">
+        <div><dt>Problem</dt><dd>I came back from trips with dozens of clips and never edited any of them.</dd></div>
+        <div><dt>What I built</dt><dd>A Lock Screen camera recording both cameras at once, and an editor that picks the best seconds and cuts them to music.</dd></div>
+        <div><dt>The hard part</dt><dd>Choosing well alone: five Vision signals per frame, shake punished, the crop following the subject.</dd></div>
+        <div><dt>Result</dt><dd>Release-ready. Nothing leaves the phone, and no data is collected.</dd></div>
+      </dl>
+      <div class="foot"><b>How it works +</b><span>Swift · AVFoundation · Vision · Core Image · Foundation Models</span></div>
+    </article>
+
+    <p class="label" id="exp">Experiments</p>
+    <div class="exps">
+      <div class="exp"><div data-fig="sms"></div><h3>Turkish SMS filter</h3><p>Fine-tuned BERT on 600 labelled messages, F1 61.9% → 97.4%, distilled to 3 MB for an iOS message filter.</p><p class="m">On my phone daily</p></div>
+      <div class="exp"><div data-fig="radar"></div><h3>Opportunity Radar</h3><p>A cheap model answers 19 questions per post, code decides, an LLM sees only the doubtful ones. Five scheduled services.</p><p class="m">Running daily</p></div>
+      <div class="exp"><div data-fig="kompass"></div><h3>Kompass</h3><p>Legal search over 1,640 Turkish court decisions, dense and keyword fused by rank, with an eval harness.</p><p class="m">Parked</p></div>
+    </div>
+
+    <p class="label" id="job">At Insider, since 2021</p>
+    <div class="jobs">
+      <div class="job"><b>172 s → 0.4 s</b><p>Moved analytics from Dremio to Snowflake with tooling that transpiles every view.</p></div>
+      <div class="job"><b>34 domains</b><p>Moved all ten major flows from Pentaho to Airflow, then shipped 34 new domains in one quarter.</p></div>
+      <div class="job"><b>3 MCP servers</b><p>For MySQL, Airflow and Pentaho, plus five Claude Code plugins the data team uses daily.</p></div>
+    </div>
+  </main>
+</div>
+<script src="figures.js?v=2"></script>
+<script>
+  const links = [...document.querySelectorAll('.rail li a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((l) => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('article, .label').forEach((s) => s.id && io.observe(s));
+</script>
+</body>
+</html>

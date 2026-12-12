@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C · Spec sheet</title>
+<style>
+  :root {
+    --ground: #0d0d0c; --ink: #e9e6e0; --accent: #f2643a;
+    --i80: rgb(233 230 224 / .8); --i55: rgb(233 230 224 / .55); --i35: rgb(233 230 224 / .35); --i12: rgb(233 230 224 / .12); --i06: rgb(233 230 224 / .06);
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    --pad: clamp(22px, 5vw, 48px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  p, h1, h2, h3, dl, dd { margin: 0; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+  .mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0; }
+
+  .top { display: flex; justify-content: space-between; align-items: baseline; padding-block: 22px; }
+  .top b { font-weight: 600; }
+  .top span { color: var(--i55); }
+
+  .intro { padding-block: clamp(56px, 12vh, 140px) clamp(72px, 10vh, 110px); display: grid; gap: 40px; }
+  @media (min-width: 960px) { .intro { grid-template-columns: 1fr 300px; align-items: end; } }
+  h1 { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -.028em; max-width: 15em; text-wrap: balance; }
+  .intro p { margin-top: 20px; font-size: 19px; color: var(--i55); max-width: 30em; }
+  .now { display: grid; gap: 6px; color: var(--i55); }
+  .now b { color: var(--ink); font-weight: 600; font-family: -apple-system, system-ui, sans-serif; font-size: 15px; }
+  .now .pulse { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 8px; animation: p 2.4s ease-in-out infinite; }
+  @keyframes p { 50% { opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { .now .pulse { animation: none; } }
+
+  .project { padding-block: 40px clamp(110px, 14vw, 170px); display: grid; gap: 40px; }
+  @media (min-width: 960px) { .project { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 64px; } }
+  .project h2 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; display: flex; gap: 16px; align-items: baseline; }
+  .project h2 .mono { color: var(--i35); }
+  .summary { margin-top: 10px; font-size: 19px; color: var(--i80); line-height: 1.45; max-width: 32em; }
+
+  .sheet { position: relative; margin-top: 40px; padding: 44px clamp(16px, 4vw, 48px) 28px; background-image: radial-gradient(var(--i12) 1px, transparent 1.2px); background-size: 16px 16px; background-position: -8px -8px; }
+  .sheet::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 80% at 50% 50%, transparent 40%, var(--ground) 100%); pointer-events: none; }
+  .sheet > div { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .sheet.narrow > div { max-width: 400px; }
+  .sheet .figlabel { position: absolute; z-index: 1; top: 14px; left: clamp(16px, 4vw, 48px); color: var(--i55); }
+  .sheet .figlabel i { font-style: normal; color: var(--accent); }
+
+  .notes { margin-top: 36px; display: grid; gap: 22px; max-width: 40em; }
+  .notes p { color: var(--i80); }
+  .notes p b { color: var(--ink); font-weight: 600; }
+
+  .spec { align-self: start; position: sticky; top: 32px; display: grid; gap: 0; }
+  .spec div { display: flex; gap: 10px; align-items: baseline; padding: 9px 0; }
+  .spec dt { color: var(--i55); white-space: nowrap; }
+  .spec .lead { flex: 1; border-bottom: 1px dotted var(--i35); transform: translateY(-4px); }
+  .spec dd { text-align: right; color: var(--ink); }
+  .spec dd.live { color: var(--accent); }
+  .spec .stack { display: block; padding-top: 16px; color: var(--i55); line-height: 1.9; }
+
+  .label { color: var(--i55); margin-bottom: 32px; }
+  .exps { display: grid; gap: 48px; padding-bottom: 140px; }
+  @media (min-width: 900px) { .exps { grid-template-columns: repeat(3, 1fr); } }
+  .exps .figlabel { color: var(--i35); margin-bottom: 12px; }
+  .exps [data-fig] { max-width: 240px; margin-bottom: 20px; }
+  .exps h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .exps p { font-size: 15px; color: var(--i80); }
+
+  table { width: 100%; max-width: 900px; border-collapse: collapse; margin-bottom: 160px; }
+  td { padding: 14px 0; vertical-align: baseline; border-top: 1px solid var(--i06); color: var(--i80); font-size: 15px; }
+  td:first-child { width: 170px; color: var(--ink); font-family: var(--mono); font-size: 14px; white-space: nowrap; padding-right: 24px; }
+  @media (max-width: 600px) { td:first-child { width: auto; display: block; border: 0; padding-bottom: 2px; } td:last-child { display: block; border: 0; padding-top: 0; } tr { display: block; border-top: 1px solid var(--i06); padding: 10px 0; } }
+</style>
+</head>
+<body>
+<header class="wrap top"><b>Güven Temiz</b><span class="mono">Istanbul · Email · GitHub</span></header>
+
+<section class="wrap intro">
+  <div>
+    <h1>I build AI tools people use every day, and the data systems underneath them.</h1>
+    <p>Software and data engineer. Five years at Insider on data platforms and internal tools; lately agents, on-device ML and native iOS.</p>
+  </div>
+  <div class="now mono">
+    <span><span class="pulse"></span>Now building</span>
+    <b>Kin, a voice agent for iPhone</b>
+    <span>407 commits since Dec 3</span>
+  </div>
+</section>
+
+<article class="wrap project">
+  <div>
+    <h2><span class="mono">01</span>Kin</h2>
+    <p class="summary">A personal AI agent for iPhone that talks first. It asks for your day in the morning and holds you to it by evening.</p>
+    <div class="sheet"><p class="figlabel mono"><i>Fig. 1</i>  The conversation loop</p><div data-fig="kin"></div></div>
+    <div class="notes">
+      <p><b>My own tool loop.</b> Tool calls are assembled as they stream, run natively on the phone, and loop up to four rounds; the last round has tools off so it always answers.</p>
+      <p><b>Speech stays on the phone.</b> On-device transcription with a voice-activity model, on-device voices, and a 1,900-line Turkish phonemizer ported to Swift.</p>
+      <p><b>The app keeps score.</b> The model makes commitments; the app tracks follow-through and backs off after two put-offs.</p>
+    </div>
+  </div>
+  <dl class="spec mono">
+    <div><dt>Status</dt><span class="lead"></span><dd>In development</dd></div>
+    <div><dt>Platform</dt><span class="lead"></span><dd>iOS 26</dd></div>
+    <div><dt>Swift</dt><span class="lead"></span><dd>~28k lines</dd></div>
+    <div><dt>Commits</dt><span class="lead"></span><dd>407 in 10 days</dd></div>
+    <div><dt>Tools</dt><span class="lead"></span><dd>11</dd></div>
+    <div><dt>Backends</dt><span class="lead"></span><dd>3</dd></div>
+    <span class="stack">SwiftUI · EventKit · AlarmKit · App Intents · WidgetKit · ActivityKit · sherpa-onnx</span>
+  </dl>
+</article>
+
+<article class="wrap project">
+  <div>
+    <h2><span class="mono">02</span>Self-serve data assistant</h2>
+    <p class="summary">Business teams ask for data in plain language and get a governed dataset they can save, schedule and export.</p>
+    <div class="sheet narrow"><p class="figlabel mono"><i>Fig. 2</i>  Two paths, one gate</p><div data-fig="desk"></div></div>
+    <div class="notes">
+      <p><b>Two paths on purpose.</b> A number reported every week must be the same every week, so recurring reports are vetted SQL with no model. The agent only takes new questions.</p>
+      <p><b>Governance built in.</b> Per-domain access, in-app access requests and an audit trail. Nobody sees SQL or table names.</p>
+    </div>
+  </div>
+  <dl class="spec mono">
+    <div><dt>Status</dt><span class="lead"></span><dd class="live">In production</dd></div>
+    <div><dt>Used</dt><span class="lead"></span><dd>Daily</dd></div>
+    <div><dt>Teams</dt><span class="lead"></span><dd>Several departments</dd></div>
+    <div><dt>Built by</dt><span class="lead"></span><dd>Me, end to end</dd></div>
+    <span class="stack">Python · FastAPI · LangGraph · PostgreSQL · React</span>
+  </dl>
+</article>
+
+<article class="wrap project">
+  <div>
+    <h2><span class="mono">03</span>Popout</h2>
+    <p class="summary">Film moments from the Lock Screen. Each evening the phone cuts the day into a short vertical film, on device.</p>
+    <div class="sheet"><p class="figlabel mono"><i>Fig. 3</i>  Choosing the moment</p><div data-fig="popout"></div></div>
+    <div class="notes">
+      <p><b>Five signals per frame.</b> Aesthetics, people, pose movement, frame difference and saliency. A little movement scores; shake loses a lot.</p>
+      <p><b>The bug worth telling.</b> iOS killed the Lock Screen extension after ten seconds. Not unfinished files: it has to handle the hardware buttons.</p>
+    </div>
+  </div>
+  <dl class="spec mono">
+    <div><dt>Status</dt><span class="lead"></span><dd>Release-ready</dd></div>
+    <div><dt>Swift</dt><span class="lead"></span><dd>~9k lines</dd></div>
+    <div><dt>Output</dt><span class="lead"></span><dd>1080×1920</dd></div>
+    <div><dt>Data collected</dt><span class="lead"></span><dd>None</dd></div>
+    <span class="stack">AVFoundation · Vision · Core Image · SoundAnalysis · Foundation Models</span>
+  </dl>
+</article>
+
+<section class="wrap">
+  <p class="label mono">Experiments</p>
+  <div class="exps">
+    <div><p class="figlabel mono">Fig. 4</p><div data-fig="sms"></div><h3>Turkish SMS filter</h3><p>BERT fine-tuned on 600 labelled messages, F1 61.9% → 97.4%, distilled to 3 MB for an iOS filter.</p></div>
+    <div><p class="figlabel mono">Fig. 5</p><div data-fig="radar"></div><h3>Opportunity Radar</h3><p>A cheap model answers 19 questions per post, code decides, an LLM sees only the doubtful ones.</p></div>
+    <div><p class="figlabel mono">Fig. 6</p><div data-fig="kompass"></div><h3>Kompass</h3><p>Legal search over 1,640 court decisions with rank fusion and an eval harness.</p></div>
+  </div>
+  <p class="label mono">At Insider, since 2021</p>
+  <table>
+    <tr><td>172 s → 0.4 s</td><td>Heaviest view after moving analytics from Dremio to Snowflake.</td></tr>
+    <tr><td>34 domains</td><td>Shipped in one quarter on a new Airflow platform, against a goal of ten.</td></tr>
+    <tr><td>3 MCP servers</td><td>MySQL, Airflow and Pentaho, plus five Claude Code plugins for the data team.</td></tr>
+    <tr><td>−18%</td><td>AWS spend while capacity grew.</td></tr>
+  </table>
+</section>
+<script src="figures.js?v=2"></script>
+</body>
+</html>

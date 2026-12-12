@@ -1,0 +1,339 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+import { exists, showPlaceholders } from "../lib/media";
+import Diagram from "./Diagram.astro";
+import KinLoop from "./KinLoop.astro";
+import Media from "./Media.astro";
+import Moments from "./Moments.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const number = String(data.order).padStart(2, "0");
+const visible = data.media.filter((m) => exists(m.file) || showPlaceholders);
+const [lead, ...rest] = visible;
+const hasMedia = visible.length > 0;
+const story = [
+  ["Problem", data.story.problem],
+  ["What I built", data.story.built],
+  ["The hard part", data.story.hard],
+  ["Result", data.story.result],
+];
+---
+
+<article id={project.id} class="project" aria-labelledby={`${project.id}-title`}>
+  <header>
+    <p class="number">{number}</p>
+    <h2 id={`${project.id}-title`}>{data.title}</h2>
+    <p class="status">
+      <span class:list={["dot", { live: data.live }]} aria-hidden="true"></span>
+      {data.status} · {data.year}
+    </p>
+    <p class="summary">{data.summary}</p>
+  </header>
+
+  {
+    hasMedia && (
+      <div class="stage">
+        {data.layout === "pair" ? (
+          <div class="pair">
+            {visible.map((item) => (
+              <Media item={item} />
+            ))}
+          </div>
+        ) : (
+          <div class="phones">
+            <Media item={lead} />
+            {rest.length > 0 && (
+              <div class="side">
+                {rest.map((item) => (
+                  <Media item={item} size="small" />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  <figure class:list={["plate", `plate-${data.figure}`, { secondary: hasMedia }]}>
+    <div>
+      {data.figure === "kin" && <KinLoop />}
+      {data.figure === "desk" && <Diagram />}
+      {data.figure === "popout" && <Moments />}
+    </div>
+  </figure>
+
+  <dl class="facts">
+    {
+      story.map(([term, text]) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <details>
+    <summary>How it works</summary>
+    <div class="notes">
+      <Content />
+    </div>
+  </details>
+  <p class="stack">{data.stack.join(" · ")}</p>
+</article>
+
+<style>
+  .project {
+    display: grid;
+    padding-top: 8px;
+  }
+
+  header {
+    display: grid;
+    gap: 10px;
+    max-width: 40em;
+  }
+
+  .number {
+    margin: 0;
+    font-size: var(--meta);
+    color: var(--ink-50);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--display);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  .status {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--meta);
+    color: var(--ink-50);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-30);
+  }
+
+  .dot.live {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgb(242 100 58 / 0.18);
+  }
+
+  .summary {
+    margin: 6px 0 0;
+    font-size: var(--title);
+    line-height: 1.45;
+    color: var(--ink-80);
+    text-wrap: pretty;
+  }
+
+  .stage,
+  .plate {
+    position: relative;
+    margin: 0;
+    padding-block: clamp(40px, 6vw, 64px);
+  }
+
+  .stage::before,
+  .plate:not(.secondary)::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--gutter) * -1);
+    background: radial-gradient(55% 65% at 50% 50%, rgb(242 100 58 / 0.055), transparent 70%);
+    pointer-events: none;
+  }
+
+  .stage {
+    margin-top: 16px;
+  }
+
+  .plate > div {
+    position: relative;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .plate-desk > div {
+    max-width: 420px;
+  }
+
+  .plate.secondary {
+    order: 1;
+    padding-block: 48px 8px;
+  }
+
+  .plate:not(.secondary) {
+    margin-top: 16px;
+  }
+
+  .phones {
+    display: grid;
+    gap: 24px;
+    justify-items: center;
+  }
+
+  .side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: min(100%, 360px);
+    justify-items: center;
+  }
+
+  @media (min-width: 640px) {
+    .phones {
+      grid-template-columns: auto auto;
+      align-items: start;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .side {
+      grid-template-columns: 1fr;
+      width: 150px;
+      gap: 20px;
+    }
+  }
+
+  .pair {
+    display: grid;
+    gap: 24px;
+    justify-items: center;
+    max-width: 820px;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 640px) {
+    .pair {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 32px;
+    }
+
+    .pair :global(.shape-video) {
+      width: 100%;
+    }
+  }
+
+  .pair :global(.shape-portrait) {
+    width: min(100%, 260px);
+  }
+
+  .facts {
+    margin: 8px 0 0;
+    display: grid;
+    gap: 28px 48px;
+    max-width: 880px;
+  }
+
+  @media (min-width: 720px) {
+    .facts {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .facts div {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+
+  dt {
+    font-size: var(--meta);
+    color: var(--ink-50);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--body);
+    color: var(--ink-80);
+    text-wrap: pretty;
+  }
+
+  details {
+    order: 2;
+    margin-top: 36px;
+    max-width: 880px;
+  }
+
+  .stack {
+    order: 3;
+    margin: 8px 0 0;
+    font-size: var(--meta);
+    color: var(--ink-50);
+    line-height: 1.7;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    background:
+      linear-gradient(currentColor, currentColor) center / 9px 1.5px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 1.5px 9px no-repeat;
+    opacity: 0.6;
+    transition: transform 200ms var(--ease);
+  }
+
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .notes {
+    padding: 8px 0 8px;
+    color: var(--ink-80);
+    max-width: 40em;
+  }
+
+  .notes :global(ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 16px;
+  }
+
+  .notes :global(strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .notes :global(p) {
+    margin: 20px 0 0;
+    font-size: var(--meta);
+    color: var(--ink-50);
+  }
+</style>

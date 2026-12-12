@@ -1,0 +1,16 @@
+---
+interface Props {
+  path: string;
+  dur: string;
+  begin?: string;
+}
+
+const { path, dur, begin = "0s" } = Astro.props;
+---
+
+<circle class="acc mv" r="4" opacity="0">
+  <animateMotion dur={dur} begin={begin} repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.5;1" calcMode="linear">
+    <mpath href={`#${path}`}></mpath>
+  </animateMotion>
+  <animate attributeName="opacity" dur={dur} begin={begin} repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.5;0.52;1"></animate>
+</circle>

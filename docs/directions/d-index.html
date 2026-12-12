@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>D · Index</title>
+<style>
+  :root {
+    --ground: #0f0e0c; --ink: #ece7df; --accent: #f2643a;
+    --i80: rgb(236 231 223 / .8); --i55: rgb(236 231 223 / .55); --i35: rgb(236 231 223 / .35); --i08: rgb(236 231 223 / .08);
+    --pad: clamp(22px, 5vw, 48px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  p, h1, h2, h3 { margin: 0; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
+
+  .intro { padding-block: 28px clamp(48px, 8vh, 88px); display: grid; gap: 18px; }
+  .intro .name { font-weight: 600; }
+  .intro h1 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 600; line-height: 1.15; letter-spacing: -.022em; max-width: 22em; text-wrap: balance; }
+  .intro h1 span { color: var(--i55); }
+  .intro nav { display: flex; gap: 20px; font-size: 13px; color: var(--i55); }
+
+  .layout { display: grid; gap: 0 56px; padding-bottom: 160px; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+  .group { font-size: 13px; color: var(--i55); padding: 40px 0 10px; }
+  .group:first-child { padding-top: 0; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  .row { border-top: 1px solid var(--i08); }
+  .row button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 40px 1fr auto; gap: 0 16px; align-items: baseline; padding: 16px 0; transition: opacity .2s; }
+  .row.plain > div { display: grid; grid-template-columns: 40px 1fr; gap: 0 16px; padding: 16px 0; }
+  .row button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row .n { font-size: 13px; color: var(--i35); font-variant-numeric: tabular-nums; }
+  .row .t { font-weight: 600; }
+  .row .t small { display: block; font-weight: 400; color: var(--i55); font-size: 15px; margin-top: 2px; }
+  .row .s { font-size: 13px; color: var(--i55); display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+  .row .s i { width: 6px; height: 6px; border-radius: 50%; background: var(--i35); }
+  .row .s i.live { background: var(--accent); }
+  .row.big .t { font-size: 19px; }
+  ol:hover .row button, ol:focus-within .row button { opacity: .45; }
+  ol .row.on button, ol .row button:hover, ol .row button:focus-visible { opacity: 1; }
+
+  .detail { display: none; padding: 0 0 28px 56px; }
+  .detail p { color: var(--i80); font-size: 15px; max-width: 34em; }
+  .detail .m { font-size: 13px; color: var(--i55); margin-top: 10px; }
+  .detail [data-fig] { margin: 8px 0 20px; max-width: 520px; }
+  .row.on .detail { display: block; }
+  @media (min-width: 1000px) { .detail [data-fig] { display: none; } }
+
+  .preview { display: none; }
+  @media (min-width: 1000px) {
+    .preview { display: grid; position: sticky; top: 0; height: 100vh; align-content: start; padding: 120px 0 40px; }
+    .pane { display: none; }
+    .pane.on { display: grid; gap: 24px; animation: in .35s cubic-bezier(.23, 1, .32, 1); }
+    .pane .stage { display: grid; place-items: center; min-height: 420px; }
+    .pane .stage > div { width: 100%; }
+    .pane .stage.narrow > div { width: min(100%, 340px); }
+    .pane .stage.small > div { width: min(100%, 320px); }
+    .pane p { display: none; }
+    .pane .m { font-size: 13px; color: var(--i55); }
+  }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .pane.on { animation: none; } }
+</style>
+</head>
+<body>
+<section class="wrap intro">
+  <p class="name">Güven Temiz</p>
+  <h1>I build AI tools people use every day, and the data systems underneath them. <span>Software and data engineer in Istanbul, five years at Insider.</span></h1>
+  <nav><span>Email</span><span>GitHub</span><span>LinkedIn</span><span>CV</span></nav>
+</section>
+
+<div class="wrap layout">
+  <div>
+    <p class="group">Selected work</p>
+    <ol>
+      <li class="row big on" data-key="kin"><button><span class="n">01</span><span class="t">Kin<small>A voice agent for iPhone that talks first</small></span><span class="s"><i></i>Building</span></button>
+        <div class="detail"><div data-fig="kin"></div><p>Hand-written tool loop over streamed completions, 11 native tools, on-device speech in and out. Asks for your day in the morning and holds you to it by evening.</p><p class="m">Swift · 407 commits in 10 days</p></div></li>
+      <li class="row big" data-key="desk"><button><span class="n">02</span><span class="t">Self-serve data assistant<small>Plain-language data requests, governed</small></span><span class="s"><i class="live"></i>In production</span></button>
+        <div class="detail"><div data-fig="desk"></div><p>Recurring reports run through vetted SQL with no model; new questions go to a text-to-SQL agent; both pass one permission check. Used daily by several departments.</p><p class="m">Python · FastAPI · LangGraph · React</p></div></li>
+      <li class="row big" data-key="popout"><button><span class="n">03</span><span class="t">Popout<small>A Lock Screen camera that edits your day</small></span><span class="s"><i></i>Ready</span></button>
+        <div class="detail"><div data-fig="popout"></div><p>Five Vision signals pick the best seconds of every clip; cuts land on the beat; captions come from on-device Foundation Models. Real footage only.</p><p class="m">Swift · AVFoundation · Vision</p></div></li>
+    </ol>
+
+    <p class="group">Experiments</p>
+    <ol>
+      <li class="row" data-key="sms"><button><span class="n">04</span><span class="t">Turkish SMS filter<small>BERT distilled from 706 MB to 3 MB</small></span><span class="s"><i></i>Daily</span></button>
+        <div class="detail"><div data-fig="sms"></div><p>600 hand-labelled messages, folds grouped by sender, F1 61.9% → 97.4%, running in an iOS message filter.</p></div></li>
+      <li class="row" data-key="radar"><button><span class="n">05</span><span class="t">Opportunity Radar<small>Cheap model senses, code decides</small></span><span class="s"><i></i>Daily</span></button>
+        <div class="detail"><div data-fig="radar"></div><p>19 questions per post from a cheap model, a rule decides, an LLM only for doubt. Five scheduled services.</p></div></li>
+      <li class="row" data-key="kompass"><button><span class="n">06</span><span class="t">Kompass<small>Legal search over 1,640 decisions</small></span><span class="s"><i></i>Parked</span></button>
+        <div class="detail"><div data-fig="kompass"></div><p>Dense and keyword retrieval fused by rank, reranking, streamed answers, measured with MRR and nDCG.</p></div></li>
+    </ol>
+
+    <p class="group">At Insider, since 2021</p>
+    <ol>
+      <li class="row plain"><div><span class="n"></span><span class="t">172 s → 0.4 s<small>Dremio to Snowflake, heaviest view</small></span></div></li>
+      <li class="row plain"><div><span class="n"></span><span class="t">34 domains<small>One quarter on a new Airflow platform</small></span></div></li>
+      <li class="row plain"><div><span class="n"></span><span class="t">3 MCP servers<small>Plus five Claude Code plugins for the team</small></span></div></li>
+    </ol>
+  </div>
+
+  <aside class="preview" aria-hidden="true">
+    <div class="pane on" data-pane="kin"><div class="stage"><div data-fig="kin"></div></div><p>A personal AI agent for iPhone that talks first. Hand-written tool loop, 11 native tools, on-device speech in and out.</p><p class="m">In development · Swift · 407 commits in 10 days</p></div>
+    <div class="pane" data-pane="desk"><div class="stage narrow"><div data-fig="desk"></div></div><p>Recurring reports never touch a model; only new questions go to the agent, and both pass one permission check.</p><p class="m">In production, used daily · Python · LangGraph · React</p></div>
+    <div class="pane" data-pane="popout"><div class="stage"><div data-fig="popout"></div></div><p>Every frame scored by five Vision signals; the best window kept and cut on the beat.</p><p class="m">Ready for release · Swift · Vision · AVFoundation</p></div>
+    <div class="pane" data-pane="sms"><div class="stage small"><div data-fig="sms"></div></div><p>F1 61.9% → 97.4% with sender-grouped folds, then distilled to run inside iOS.</p></div>
+    <div class="pane" data-pane="radar"><div class="stage small"><div data-fig="radar"></div></div><p>A cheap model as the sensor, plain code as the judge, an LLM only when unsure.</p></div>
+    <div class="pane" data-pane="kompass"><div class="stage small"><div data-fig="kompass"></div></div><p>Measured retrieval instead of guessing: Recall, MRR and nDCG on a 36-query set.</p></div>
+  </aside>
+</div>
+<script src="figures.js?v=2"></script>
+<script>
+  const rows = [...document.querySelectorAll('.row[data-key]')];
+  const panes = [...document.querySelectorAll('.pane')];
+  const show = (key) => {
+    rows.forEach((r) => r.classList.toggle('on', r.dataset.key === key));
+    panes.forEach((p) => p.classList.toggle('on', p.dataset.pane === key));
+  };
+  const wide = matchMedia('(min-width: 1000px)');
+  rows.forEach((r) => {
+    r.querySelector('button').addEventListener('mouseenter', () => wide.matches && show(r.dataset.key));
+    r.querySelector('button').addEventListener('click', () => show(r.classList.contains('on') && !wide.matches ? '' : r.dataset.key));
+  });
+</script>
+</body>
+</html>
