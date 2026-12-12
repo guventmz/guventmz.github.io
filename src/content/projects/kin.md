@@ -10,7 +10,7 @@ story:
   problem: Assistants wait to be asked. The things I meant to do slipped because nothing came back to ask about them.
   built: A native SwiftUI agent you talk to. It remembers what you tell it, turns promises into commitments, puts them in your calendar and reminders, and checks in on its own.
   hard: Making voice feel like a conversation. Replies stream sentence by sentence into on-device speech, you can interrupt, and every turn is timed stage by stage so I know where the seconds go.
-  result: About 28k lines of Swift and 400 commits in its first ten days. Next is a full day of real use on the phone, then TestFlight.
+  result: It talks, listens and acts end to end on the phone, with eleven tools, speech on device and 55 tests. Next is a full day of real use, then TestFlight.
 stack: [Swift, SwiftUI, EventKit, AlarmKit, App Intents, WidgetKit, ActivityKit, sherpa-onnx, OpenRouter]
 media:
   - file: kin/conversation.mp4
