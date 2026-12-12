@@ -82,7 +82,10 @@ const story = [
   <details>
     <summary>How it works</summary>
     <div class="notes">
-      <p class="lead">{data.story.problem} {data.story.built}</p>
+      <ul class="lead">
+        <li><strong>The problem.</strong> {data.story.problem}</li>
+        <li><strong>What I built.</strong> {data.story.built}</li>
+      </ul>
       <Content />
     </div>
   </details>
@@ -333,8 +336,8 @@ const story = [
     max-width: 40em;
   }
 
-  .lead {
-    margin: 0 0 20px;
+  .notes .lead {
+    margin-bottom: 16px;
   }
 
   .notes :global(ul) {
