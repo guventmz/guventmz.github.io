@@ -42,6 +42,7 @@ const experiments = defineCollection({
     order: z.number(),
     title: z.string(),
     summary: z.string(),
+    more: z.string().optional(),
     figure: z.enum(["distill", "triage", "fusion"]),
     stack: z.array(z.string()),
     year: z.string(),

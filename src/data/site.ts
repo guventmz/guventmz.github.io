@@ -16,25 +16,11 @@ export const work = {
   employer: "Insider",
   since: "2021",
   items: [
-    {
-      figure: "172 s → 0.4 s",
-      text: "Moved the analytics layer from Dremio to Snowflake with tooling that transpiles every view and rebuilds the chain in dependency order. Typical queries got 3–4× faster.",
-    },
-    {
-      figure: "34 domains",
-      text: "Moved all ten major API flows from Pentaho to a standard Airflow pattern, then shipped 34 new domains in one quarter against a goal of ten.",
-    },
-    {
-      figure: "3 MCP servers",
-      text: "For MySQL, Airflow and Pentaho, with read-only guards, plus five Claude Code plugins the data team uses to follow warehouse conventions and inspect pipelines.",
-    },
-    {
-      figure: "−81%",
-      text: "Runtime on selected jobs, by loading only changed records from source APIs. I maintain 200+ ETL pipelines, over 100 of them daily.",
-    },
-    {
-      figure: "−18%",
-      text: "AWS spend while Airflow capacity grew, and an idempotent hourly job that replaced a manual sales-ops activation step.",
-    },
+    { figure: "0.4 s", text: "A typical query, down from 172 s, after I moved analytics from Dremio to Snowflake." },
+    { figure: "34", text: "New data domains in one quarter on an Airflow pattern I set, against a goal of ten." },
+    { figure: "200+", text: "ETL pipelines I maintain, over 100 of them daily." },
+    { figure: "−81%", text: "Runtime on key jobs, by loading only changed records." },
+    { figure: "−18%", text: "AWS spend, while Airflow capacity grew." },
+    { figure: "3", text: "MCP servers and five Claude Code plugins the data team uses." },
   ],
 };

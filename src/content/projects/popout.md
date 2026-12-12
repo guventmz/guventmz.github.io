@@ -9,8 +9,8 @@ layout: phone
 story:
   problem: I came back from trips with dozens of clips and never edited any of them.
   built: An iOS camera you open from the Lock Screen, Control Center or the Action button, recording front and back cameras at once. An editor then picks the best seconds of each clip and cuts them to music.
-  hard: Choosing well without asking anyone. Frames are scored with five Vision signals; a little movement earns points, camera shake loses many, and the 9:16 crop follows the subject.
-  result: Release-ready, with store listing and privacy work done. Nothing leaves the phone, and no data is collected.
+  hard: "Choosing well without asking: five Vision signals score each frame, shake loses, and the crop follows the subject."
+  result: Release-ready. Nothing leaves the phone.
 stack: [Swift, AVFoundation, Vision, Core Image, SoundAnalysis, Foundation Models]
 media:
   - file: popout/app.mp4

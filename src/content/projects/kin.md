@@ -6,12 +6,12 @@ status: In development
 year: "2026"
 figure: kin
 layout: phone
-demo: A native iOS personal agent built with SwiftUI. Implements its own LLM tool-calling loop, persistent memory, voice interaction and native integrations with Calendar and Reminders. Supports both direct model access and self-hosted Hermes agents.
+demo: A SwiftUI agent with its own tool loop, memory and voice. Runs on direct models or a self-hosted Hermes agent.
 story:
   problem: Assistants wait to be asked. The things I meant to do slipped because nothing came back to ask about them.
   built: A native SwiftUI agent you talk to. It remembers what you tell it, turns promises into commitments, puts them in your calendar and reminders, and checks in on its own.
-  hard: Making voice feel like a conversation. Replies stream sentence by sentence into on-device speech, you can interrupt, and every turn is timed stage by stage so I know where the seconds go.
-  result: It talks, listens and acts end to end on the phone, with eleven tools, speech on device and 55 tests. Next is a full day of real use, then TestFlight.
+  hard: "Voice that feels like a conversation: streamed replies, on-device speech, and you can interrupt."
+  result: "Works end to end on the phone, with eleven tools and 55 tests. Next: TestFlight."
 stack: [Swift, SwiftUI, EventKit, AlarmKit, App Intents, WidgetKit, ActivityKit, sherpa-onnx, OpenRouter]
 media:
   - file: kin/conversation.mp4

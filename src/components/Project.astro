@@ -18,8 +18,6 @@ const visible = data.media.filter((m) => exists(m.file) || showPlaceholders);
 const [lead, ...rest] = visible;
 const hasMedia = visible.length > 0;
 const story = [
-  ["Problem", data.story.problem],
-  ["What I built", data.story.built],
   ["The hard part", data.story.hard],
   ["Result", data.story.result],
 ];
@@ -84,6 +82,7 @@ const story = [
   <details>
     <summary>How it works</summary>
     <div class="notes">
+      <p class="lead">{data.story.problem} {data.story.built}</p>
       <Content />
     </div>
   </details>
@@ -332,6 +331,10 @@ const story = [
     padding: 8px 0 8px;
     color: var(--ink-80);
     max-width: 40em;
+  }
+
+  .lead {
+    margin: 0 0 20px;
   }
 
   .notes :global(ul) {

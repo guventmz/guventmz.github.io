@@ -10,8 +10,8 @@ figure: desk
 story:
   problem: Every one-off dataset was a ticket to the data team. Business teams waited, and the same numbers were rebuilt by hand again and again.
   built: I proposed it, built it on my own and run it in production. People ask in plain language, review the result, then save it, schedule it or export it, without seeing SQL or table names.
-  hard: Being right, not just fluent. Recurring reports run through vetted SQL templates with no model involved. Only new questions go to a text-to-SQL agent, and both paths pass the same permission check.
-  result: Used daily by several business departments. Requests that used to be tickets are now self-serve.
+  hard: Being right, not just fluent. Recurring reports run on vetted SQL; only new questions reach the agent.
+  result: Dataset requests that were tickets are now self-serve for several departments.
 stack: [Python, FastAPI, LangGraph, PostgreSQL, React]
 ---
 

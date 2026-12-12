@@ -79,9 +79,14 @@ const index = [
                   <Figure kind={data.figure} />
                   <h3>{data.title}</h3>
                   <p>{data.summary}</p>
-                  <p class="meta">
-                    {data.status} · {data.stack.join(" · ")}
-                  </p>
+                  <p class="meta">{data.status}</p>
+                  {data.more && (
+                    <details>
+                      <summary>More</summary>
+                      <p>{data.more}</p>
+                      <p class="meta">{data.stack.join(" · ")}</p>
+                    </details>
+                  )}
                 </li>
               ))
             }
@@ -323,27 +328,73 @@ const index = [
 
   .jobs {
     display: grid;
-    gap: 28px;
-    max-width: 880px;
+    gap: 40px 48px;
+  }
+
+  @media (min-width: 640px) {
+    .jobs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .jobs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   .jobs li {
     display: grid;
-    gap: 4px 40px;
-  }
-
-  @media (min-width: 720px) {
-    .jobs li {
-      grid-template-columns: 180px minmax(0, 1fr);
-    }
+    align-content: start;
+    gap: 6px;
   }
 
   .jobs .figure {
-    font-size: var(--title);
+    font-size: var(--display);
     font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.028em;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
+  }
+
+  .jobs .figure + p {
+    color: var(--ink-65);
+    max-width: 22em;
+  }
+
+  .experiments details {
+    margin-top: 4px;
+  }
+
+  .experiments summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--meta);
+    color: var(--ink-50);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .experiments summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .experiments summary:hover {
+    color: var(--ink);
+  }
+
+  .experiments details[open] summary {
+    color: var(--ink-80);
+  }
+
+  .experiments details p {
+    margin-top: 0;
+  }
+
+  .experiments details .meta {
+    margin-top: 10px;
   }
 
   footer {
