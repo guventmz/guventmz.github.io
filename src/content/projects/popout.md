@@ -5,7 +5,7 @@ summary: Film moments from the Lock Screen. Each evening the phone cuts the day 
 status: Ready for release
 year: "2026"
 figure: popout
-layout: pair
+layout: phone
 story:
   problem: I came back from trips with dozens of clips and never edited any of them.
   built: An iOS camera you open from the Lock Screen, Control Center or the Action button, recording front and back cameras at once. An editor then picks the best seconds of each clip and cuts them to music.
@@ -13,16 +13,11 @@ story:
   result: Release-ready, with store listing and privacy work done. Nothing leaves the phone, and no data is collected.
 stack: [Swift, AVFoundation, Vision, Core Image, SoundAnalysis, Foundation Models]
 media:
-  - file: popout/before.mp4
-    kind: video
-    alt: The raw clips from one day, played one after another.
-    caption: "Before, the day’s raw clips."
-    spec: Landscape 16:9, 1920×1080, 10–20 s, raw clips back to back
-  - file: popout/after.mp4
-    kind: portrait
-    alt: The film Popout cut from the same clips.
-    caption: "After, the film Popout made."
-    spec: Portrait 9:16, 1080×1920, the exported film, 15–30 s
+  - file: popout/app.mp4
+    kind: phone
+    alt: Screen recording of Popout on iPhone. From today's moments I pick a look from a grid of styles, the film plays in a yellow contour style, I trim a clip, the film renders, and it lands back on the Today screen.
+    sound: true
+    spec: Portrait iPhone screen recording
 ---
 
 - **Picking moments.** Up to 120 frames per clip are scored for aesthetics, people, body-pose movement and frame difference, with saliency as a fallback when Vision misses a small subject in a wide shot. Every window is tried, and the weakest moments go first when the film runs long.
