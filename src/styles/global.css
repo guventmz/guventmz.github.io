@@ -7,7 +7,7 @@
   --ink-50: rgb(236 231 223 / 0.5);
   --ink-30: rgb(236 231 223 / 0.3);
   --ink-10: rgb(236 231 223 / 0.1);
-  --accent: #f2643a;
+  --accent: #5fa8ff;
 
   --display: clamp(2rem, 1.2rem + 3.2vw, 3.25rem);
   --title: 1.1875rem;

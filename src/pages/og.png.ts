@@ -3,7 +3,7 @@ import sharp from "sharp";
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <rect width="1200" height="630" fill="#0f0e0c"/>
-  <circle cx="96" cy="104" r="8" fill="#f2643a"/>
+  <circle cx="96" cy="104" r="8" fill="#5fa8ff"/>
   <text x="88" y="240" fill="#ece7df" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="40" font-weight="600">Güven Temiz</text>
   <text font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="60" font-weight="600" fill="#ece7df" letter-spacing="-1.5">
     <tspan x="88" y="350">I build AI tools and the data</tspan>
