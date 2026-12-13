@@ -4,44 +4,27 @@ interface Props {
 }
 
 const { kind } = Astro.props;
-const W = 200;
-const pipelines = Array.from({ length: 200 }, (_, i) => ({ x: (i % 40) * 5 + 2, y: Math.floor(i / 40) * 5 + 2, daily: i < 104 }));
-const domains = Array.from({ length: 34 }, (_, i) => ({ x: (i % 17) * 11.6 + 4, y: Math.floor(i / 17) * 11 + 6, goal: i < 10 }));
+const W = 160;
+const fill: Record<string, number> = {
+  time: 0.4 / 172,
+  domains: 1,
+  pipelines: 0.52,
+  runtime: 0.19,
+  aws: 0.82,
+};
+const share = fill[kind];
 ---
 
-<svg class="chart" viewBox={`0 0 ${W} 28`} aria-hidden="true">
+<svg class="chart" viewBox={`0 0 ${W} 8`} aria-hidden="true">
   {
-    kind === "time" && (
+    share !== undefined ? (
       <>
-        <rect x="0" y="4" width={W} height="6" rx="3" class="dim" />
-        <rect x="0" y="18" width="3" height="6" rx="1.5" class="acc" />
+        <rect x="0" y="3" width={W} height="2" rx="1" class="track" />
+        <rect x="0" y="3" width={Math.max(W * share, 3)} height="2" rx="1" class="acc" />
+        {kind === "domains" && <rect x={W * (10 / 34) - 0.75} y="0" width="1.5" height="8" rx="0.75" class="mark" />}
       </>
-    )
-  }
-  {kind === "domains" && domains.map((d) => <circle cx={d.x} cy={d.y} r="3.2" class={d.goal ? "dim" : "acc"} />)}
-  {kind === "pipelines" && pipelines.map((p) => <rect x={p.x - 1.5} y={p.y - 1.5} width="3" height="3" rx="0.8" class={p.daily ? "acc" : "dim"} />)}
-  {
-    kind === "runtime" && (
-      <>
-        <rect x="0" y="4" width={W} height="6" rx="3" class="dim" />
-        <rect x="0" y="18" width={W * 0.19} height="6" rx="3" class="acc" />
-      </>
-    )
-  }
-  {
-    kind === "aws" && (
-      <>
-        <rect x="0" y="4" width={W} height="6" rx="3" class="dim" />
-        <rect x="0" y="18" width={W * 0.82} height="6" rx="3" class="acc" />
-      </>
-    )
-  }
-  {
-    kind === "mcp" && (
-      <>
-        <path d="M14 14 H186 M60 14 V14" class="ln" />
-        {[14, 100, 186].map((x) => <circle cx={x} cy="14" r="6" class="acc" />)}
-      </>
+    ) : (
+      [4, 80, 156].map((x) => <circle cx={x} cy="4" r="3" class="acc" />)
     )
   }
 </svg>
@@ -49,24 +32,23 @@ const domains = Array.from({ length: 34 }, (_, i) => ({ x: (i % 17) * 11.6 + 4, 
 <style>
   .chart {
     display: block;
-    width: min(100%, 200px);
+    width: min(100%, 160px);
     height: auto;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
     overflow: visible;
   }
 
-  .dim {
+  .track {
     fill: var(--ink);
-    fill-opacity: 0.18;
+    fill-opacity: 0.14;
   }
 
   .acc {
     fill: var(--accent);
   }
 
-  .ln {
-    stroke: var(--ink);
-    stroke-opacity: 0.3;
-    stroke-width: 1.5;
+  .mark {
+    fill: var(--ink);
+    fill-opacity: 0.7;
   }
 </style>
