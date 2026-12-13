@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { getCollection } from "astro:content";
 import ContactIcon from "../components/ContactIcon.astro";
 import Figure from "../components/Figure.astro";
+import WorkChart from "../components/WorkChart.astro";
 import FigureStyle from "../components/FigureStyle.astro";
 import Project from "../components/Project.astro";
 import Base from "../layouts/Base.astro";
@@ -99,6 +100,7 @@ const index = [
             {
               work.items.map((item) => (
                 <li>
+                  <WorkChart kind={item.chart} />
                   <p class="figure">{item.figure}</p>
                   <p>{item.text}</p>
                 </li>
