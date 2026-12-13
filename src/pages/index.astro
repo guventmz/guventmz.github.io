@@ -92,6 +92,17 @@ const index = [
 
         <section id="day-job" class="list" aria-labelledby="day-job-title">
           <h2 id="day-job-title">At {work.employer}, since {work.since}</h2>
+          <p class="tools-intro">{work.toolsIntro}</p>
+          <ul class="tools">
+            {
+              work.tools.map((tool) => (
+                <li>
+                  <h3>{tool.name}</h3>
+                  <p>{tool.text}</p>
+                </li>
+              ))
+            }
+          </ul>
           <ul class="jobs">
             {
               work.items.map((item) => (
@@ -321,9 +332,47 @@ const index = [
     color: var(--ink-50);
   }
 
+  .tools-intro {
+    margin: 0 0 36px;
+    max-width: 32em;
+    font-size: var(--title);
+    line-height: 1.45;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  .tools {
+    display: grid;
+    gap: 28px 48px;
+    max-width: 880px;
+  }
+
+  @media (min-width: 720px) {
+    .tools {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .tools li {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+  }
+
+  .tools h3 {
+    margin: 0;
+  }
+
+  .tools p {
+    margin: 0;
+    color: var(--ink-65);
+    text-wrap: pretty;
+  }
+
   .jobs {
     display: grid;
     gap: 40px 48px;
+    margin-top: 72px !important;
   }
 
   @media (min-width: 640px) {
@@ -334,7 +383,7 @@ const index = [
 
   @media (min-width: 1000px) {
     .jobs {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
