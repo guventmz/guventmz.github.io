@@ -15,7 +15,6 @@ const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 const icon = image(`icons/${project.id}.png`);
-const number = String(data.order).padStart(2, "0");
 const visible = data.media.filter((m) => exists(m.file) || showPlaceholders);
 const [lead, ...rest] = visible;
 const hasMedia = visible.length > 0;
@@ -27,7 +26,6 @@ const story = [
 
 <article id={project.id} class="project" aria-labelledby={`${project.id}-title`}>
   <header>
-    <p class="number">{number}</p>
     <div class="name">
       {
         icon ? (
@@ -132,13 +130,6 @@ const story = [
     height: auto;
     aspect-ratio: 1;
     border-radius: 22.5%;
-  }
-
-  .number {
-    margin: 0;
-    font-size: var(--meta);
-    color: var(--ink-50);
-    font-variant-numeric: tabular-nums;
   }
 
   h2 {

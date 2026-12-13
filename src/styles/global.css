@@ -9,7 +9,7 @@
   --ink-10: rgb(236 231 223 / 0.1);
   --accent: #5fa8ff;
 
-  --display: clamp(2rem, 1.2rem + 3.2vw, 3.25rem);
+  --display: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
   --title: 1.1875rem;
   --body: 1rem;
   --meta: 0.8125rem;
