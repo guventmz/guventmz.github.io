@@ -17,10 +17,17 @@ const links = [
   ...site.links.filter((l) => l.href),
   ...(existsSync("public/cv.pdf") ? [{ label: "CV", href: `${base}${site.cv}` }] : []),
 ];
+const [lead, ...rest] = projects;
+const entry = (p: (typeof projects)[number]) => ({
+  id: p.id,
+  number: String(p.data.order).padStart(2, "0"),
+  label: p.data.short ?? p.data.title,
+});
 const index = [
-  ...projects.map((p) => ({ id: p.id, number: String(p.data.order).padStart(2, "0"), label: p.data.short ?? p.data.title })),
-  { id: "experiments", number: "", label: "Experiments" },
+  entry(lead),
   { id: "day-job", number: "", label: `At ${work.employer}` },
+  ...rest.map(entry),
+  { id: "experiments", number: "", label: "Experiments" },
 ];
 ---
 
@@ -60,36 +67,13 @@ const index = [
 
       <section class="intro" aria-labelledby="intro">
         <h1 id="intro">I build AI tools and the data systems underneath them.</h1>
-        <p>Software and data engineer in {site.place}. Five years on data platforms at {work.employer}; lately AI agents, on-device ML and iOS apps.</p>
+        <p>Senior software and data engineer in {site.place}. At {work.employer} I build the MCP servers and Claude Code skills our data team uses daily; on my own, AI agents and iOS apps.</p>
       </section>
 
       <main id="work">
         <div class="projects">
-          {projects.map((p) => <Project project={p} />)}
+          <Project project={lead} />
         </div>
-
-        <section id="experiments" class="list" aria-labelledby="experiments-title">
-          <h2 id="experiments-title">Experiments</h2>
-          <ul class="experiments">
-            {
-              experiments.map(({ data }) => (
-                <li>
-                  <Figure kind={data.figure} />
-                  <h3>{data.title}</h3>
-                  <p>{data.summary}</p>
-                  <p class="meta">{data.status}</p>
-                  {data.more && (
-                    <details>
-                      <summary>More</summary>
-                      <p>{data.more}</p>
-                      <p class="meta">{data.stack.join(" · ")}</p>
-                    </details>
-                  )}
-                </li>
-              ))
-            }
-          </ul>
-        </section>
 
         <section id="day-job" class="list" aria-labelledby="day-job-title">
           <h2 id="day-job-title">At {work.employer}, since {work.since}</h2>
@@ -122,6 +106,34 @@ const index = [
             }
           </ul>
         </section>
+
+        <div class="projects">
+          {rest.map((p) => <Project project={p} />)}
+        </div>
+
+        <section id="experiments" class="list" aria-labelledby="experiments-title">
+          <h2 id="experiments-title">Experiments</h2>
+          <ul class="experiments">
+            {
+              experiments.map(({ data }) => (
+                <li>
+                  <Figure kind={data.figure} />
+                  <h3>{data.title}</h3>
+                  <p>{data.summary}</p>
+                  <p class="meta">{data.status}</p>
+                  {data.more && (
+                    <details>
+                      <summary>More</summary>
+                      <p>{data.more}</p>
+                      <p class="meta">{data.stack.join(" · ")}</p>
+                    </details>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
       </main>
 
       <footer>
@@ -287,7 +299,8 @@ const index = [
     gap: clamp(120px, 14vw, 180px);
   }
 
-  .list {
+  .list,
+  .list + .projects {
     margin-top: clamp(140px, 16vw, 200px);
   }
 

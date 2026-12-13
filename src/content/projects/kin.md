@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 2
 title: Kin
 summary: A personal AI agent for iPhone that talks first. It asks for your day in the morning and holds you to it by evening.
 status: In development
