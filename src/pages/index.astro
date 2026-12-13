@@ -5,7 +5,6 @@ import ContactIcon from "../components/ContactIcon.astro";
 import Figure from "../components/Figure.astro";
 import FigureStyle from "../components/FigureStyle.astro";
 import Project from "../components/Project.astro";
-import ProjectIcon from "../components/ProjectIcon.astro";
 import Base from "../layouts/Base.astro";
 import { site, work } from "../data/site";
 
@@ -64,17 +63,6 @@ const index = [
           Software and data engineer in {site.place}. Five years at {work.employer} on data platforms
           and internal tools; lately AI agents, on-device ML and native iOS apps.
         </p>
-        <ul class="apps">
-          {
-            projects.map((p) => (
-              <li>
-                <a href={`#${p.id}`} aria-label={p.data.title} title={p.data.title}>
-                  <ProjectIcon id={p.id} />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
       </section>
 
       <main id="work">
@@ -279,32 +267,6 @@ const index = [
     line-height: 1.5;
     color: var(--ink-65);
     text-wrap: pretty;
-  }
-
-  .apps {
-    display: flex;
-    gap: 14px;
-    margin: 36px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .apps a {
-    display: block;
-    width: 56px;
-    transition: transform 0.2s var(--ease);
-  }
-
-  .apps :global(.icon) {
-    width: 100%;
-  }
-
-  .apps a:hover {
-    transform: translateY(-2px);
-  }
-
-  .apps a:active {
-    transform: scale(0.94);
   }
 
   .projects {

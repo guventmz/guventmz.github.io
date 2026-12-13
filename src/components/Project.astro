@@ -1,11 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import { type CollectionEntry, render } from "astro:content";
-import { exists, showPlaceholders } from "../lib/media";
+import { exists, image, showPlaceholders } from "../lib/media";
 import Diagram from "./Diagram.astro";
 import KinLoop from "./KinLoop.astro";
 import Media from "./Media.astro";
 import Moments from "./Moments.astro";
-import ProjectIcon from "./ProjectIcon.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -14,6 +14,7 @@ interface Props {
 const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
+const icon = image(`icons/${project.id}.png`);
 const number = String(data.order).padStart(2, "0");
 const visible = data.media.filter((m) => exists(m.file) || showPlaceholders);
 const [lead, ...rest] = visible;
@@ -28,7 +29,18 @@ const story = [
   <header>
     <p class="number">{number}</p>
     <div class="name">
-      <ProjectIcon id={project.id} class="title-icon" />
+      {
+        icon ? (
+          <Image src={icon} alt="" width={112} height={112} class="icon" />
+        ) : (
+          <svg class="icon" viewBox="0 0 56 56" aria-hidden="true">
+            <rect width="56" height="56" rx="12.5" fill="var(--ground-2)" />
+            <path d="M28 14 C28 21 19 20 19 26 V30 C19 36 28 35 28 42 M28 14 C28 21 37 20 37 26 V30 C37 36 28 35 28 42" fill="none" stroke="var(--ink)" stroke-opacity="0.45" stroke-width="1.6" />
+            <circle cx="28" cy="14" r="3" fill="var(--accent)" />
+            <circle cx="28" cy="42" r="3" fill="var(--ink)" />
+          </svg>
+        )
+      }
       <h2 id={`${project.id}-title`}>{data.title}</h2>
     </div>
     <p class="status">
@@ -114,8 +126,12 @@ const story = [
     gap: clamp(14px, 2vw, 20px);
   }
 
-  .name :global(.title-icon) {
+  .icon {
+    flex: none;
     width: clamp(44px, 3.2rem + 1vw, 64px);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 22.5%;
   }
 
   .number {
