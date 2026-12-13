@@ -5,6 +5,7 @@ import ContactIcon from "../components/ContactIcon.astro";
 import Figure from "../components/Figure.astro";
 import FigureStyle from "../components/FigureStyle.astro";
 import Project from "../components/Project.astro";
+import ToolMark from "../components/ToolMark.astro";
 import Base from "../layouts/Base.astro";
 import { site, work } from "../data/site";
 
@@ -97,8 +98,15 @@ const index = [
             {
               work.tools.map((tool) => (
                 <li>
-                  <h3>{tool.name}</h3>
-                  <p>{tool.text}</p>
+                  <span class="marks">
+                    {tool.marks.map((m) => (
+                      <ToolMark name={m} />
+                    ))}
+                  </span>
+                  <div>
+                    <h3>{tool.name}</h3>
+                    <p>{tool.text}</p>
+                  </div>
                 </li>
               ))
             }
@@ -343,24 +351,25 @@ const index = [
 
   .tools {
     display: grid;
-    gap: 28px 48px;
-    max-width: 880px;
-  }
-
-  @media (min-width: 720px) {
-    .tools {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    gap: 26px;
+    max-width: 560px;
   }
 
   .tools li {
     display: grid;
-    align-content: start;
-    gap: 4px;
+    grid-template-columns: 52px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .marks {
+    display: flex;
+    gap: 6px;
+    padding-top: 1px;
+    color: var(--ink-65);
   }
 
   .tools h3 {
-    margin: 0;
+    margin: 0 0 2px;
   }
 
   .tools p {
@@ -371,14 +380,10 @@ const index = [
 
   .jobs {
     display: grid;
-    gap: 40px 48px;
-    margin-top: 72px !important;
-  }
-
-  @media (min-width: 640px) {
-    .jobs {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 40px;
+    max-width: 880px;
+    margin-top: 64px !important;
   }
 
   @media (min-width: 1000px) {
@@ -390,21 +395,19 @@ const index = [
   .jobs li {
     display: grid;
     align-content: start;
-    gap: 6px;
+    gap: 4px;
   }
 
   .jobs .figure {
-    font-size: var(--display);
+    font-size: var(--title);
     font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.028em;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
 
   .jobs .figure + p {
-    color: var(--ink-65);
-    max-width: 22em;
+    font-size: var(--meta);
+    color: var(--ink-50);
   }
 
   .experiments details {
