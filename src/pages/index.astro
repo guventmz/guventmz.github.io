@@ -59,7 +59,7 @@ const index = [
 
       <section class="intro" aria-labelledby="intro">
         <h1 id="intro">I build AI tools and the data systems underneath them.</h1>
-        <p>Software and data engineer in {site.place} · <span class="nowrap">5 years at {work.employer}</span></p>
+        <p>Software and data engineer in {site.place}. Five years on data platforms at {work.employer}; lately AI agents, on-device ML and iOS apps.</p>
       </section>
 
       <main id="work">
@@ -259,11 +259,9 @@ const index = [
 
   .intro p {
     margin: 20px 0 0;
+    max-width: 36em;
     color: var(--ink-50);
-  }
-
-  .nowrap {
-    white-space: nowrap;
+    text-wrap: pretty;
   }
 
   .projects {
