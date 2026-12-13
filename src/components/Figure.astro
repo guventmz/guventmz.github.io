@@ -23,15 +23,15 @@ const rows = [0, 1, 2, 3, 4];
     kind === "triage" && (
       <>
         {ticks.map((i) => (
-          <rect x={i * 6} y="20" width="2" height="26" class={i < 10 ? "ink" : "dim"} />
+          <rect x={i * 5} y="20" width="2" height="26" class={i < 10 ? "ink" : "dim"} />
         ))}
-        <path class="ln" d="M124 33 H170" />
-        <circle cx="178" cy="33" r="4" class="ink" />
-        <path class="ln" d="M178 39 V64 H226" stroke-dasharray="2 3" />
-        <circle cx="234" cy="64" r="4" class="acc" />
+        <path class="ln" d="M106 33 H148" />
+        <circle cx="156" cy="33" r="4" class="ink" />
+        <path class="ln" d="M156 39 V64 H198" stroke-dasharray="2 3" />
+        <circle cx="206" cy="64" r="4" class="acc" />
         <text x="0" y="70" class="m">19 questions</text>
-        <text x="178" y="16" class="m mid">code decides</text>
-        <text x="246" y="68" class="m">LLM, if unsure</text>
+        <text x="156" y="16" class="m mid">code decides</text>
+        <text x="218" y="68" class="m">LLM, if unsure</text>
       </>
     )
   }
