@@ -20,14 +20,13 @@ const links = [
 const [lead, ...rest] = projects;
 const entry = (p: (typeof projects)[number]) => ({
   id: p.id,
-  number: String(p.data.order).padStart(2, "0"),
   label: p.data.short ?? p.data.title,
 });
 const index = [
   entry(lead),
-  { id: "day-job", number: "", label: `At ${work.employer}` },
+  { id: "day-job", label: `At ${work.employer}` },
   ...rest.map(entry),
-  { id: "experiments", number: "", label: "Experiments" },
+  { id: "experiments", label: "Experiments" },
 ];
 ---
 
@@ -42,7 +41,6 @@ const index = [
             index.map((item) => (
               <li>
                 <a href={`#${item.id}`} data-section={item.id}>
-                  <span>{item.number}</span>
                   {item.label}
                 </a>
               </li>
@@ -229,11 +227,6 @@ const index = [
     color: var(--ink-50);
   }
 
-  .rail ol a span {
-    width: 18px;
-    font-variant-numeric: tabular-nums;
-  }
-
   .rail ol a:hover,
   .rail ol a[aria-current] {
     color: var(--ink);
@@ -290,7 +283,7 @@ const index = [
   .intro p {
     margin: 20px 0 0;
     max-width: 36em;
-    color: var(--ink-50);
+    color: var(--ink-65);
     text-wrap: pretty;
   }
 
