@@ -19,3 +19,4 @@ A one-page engineering portfolio built with Astro. It features Kin, a self-serve
 - 2026-12-13 Added the Kin and Popout recordings (muted, opt-in sound), contact icons, and cut visible copy from ~1,000 to ~480 words with details behind taps.
 - 2026-12-13 Insider section rebuilt around internal AI tools (MCPs, skills) with tool logos; page reordered to lead with the data assistant and Insider tools after an Astra review; titles and spacing tightened.
 - 2026-12-13 Calmer first screen: headline is the only big size, smaller project titles and icons, no project numbers, filled mail glyph, brighter intro (design-base review); pushed
+- 2026-12-13 Design-base pass on the rest of the page: Insider and Experiments get real headings, brighter diagram labels, tech lists inside How it works, stacked tool logos, review mark; pushed
