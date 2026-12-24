@@ -1,0 +1,88 @@
+---
+import { getEntry, render } from "astro:content";
+import { poster, videoUrl } from "../lib/media";
+import { work } from "../data/site";
+import type { AnswerId } from "../data/answers";
+
+interface Props {
+  id: AnswerId;
+  name: string;
+}
+const { id, name } = Astro.props;
+const project =
+  id === "desk" ? await getEntry("projects", "data-assistant")
+  : id === "kin" ? await getEntry("projects", "kin")
+  : id === "popout" ? await getEntry("projects", "popout")
+  : undefined;
+const Body = project && (await render(project)).Content;
+const experiments =
+  id === "sms" ? [await getEntry("experiments", "sms"), await getEntry("experiments", "kompass")] : [];
+const clip = project?.data.media.find((m) => videoUrl(m.file));
+const still = clip && poster(clip.file);
+---
+
+<dialog id={`${id}-details`} aria-label={`${name}: how it works`}>
+  <form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button></form>
+  <div class:list={["body", { split: clip }]}>
+    {clip && (
+      <video src={videoUrl(clip.file)} poster={still?.src} width="588" height="1280" controls playsinline preload="none" aria-label={clip.alt} />
+    )}
+    <div class="text">
+      <h2>{name}</h2>
+      {project && (
+        <>
+          <p>{project.data.summary}</p>
+          {Body && <Body />}
+          <p class="stack">{project.data.stack.join(", ")}</p>
+        </>
+      )}
+      {experiments.map((e) => e && (
+        <>
+          {e.id !== "sms" && <h3>{e.data.title}</h3>}
+          <p>{e.data.more ?? e.data.summary}</p>
+          <p class="stack">{e.data.stack.join(", ")}</p>
+        </>
+      ))}
+      {id === "data" && (
+        <>
+          <p>{work.toolsIntro}</p>
+          <ul>{work.tools.map((t) => <li><strong>{t.name}.</strong> {t.text}</li>)}</ul>
+          <h3>Pipelines</h3>
+          <ul>{work.items.map((i) => <li><strong>{i.figure}</strong> {i.text}</li>)}</ul>
+        </>
+      )}
+    </div>
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    width: min(960px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0;
+    border-radius: 28px; background: #1a1917; color: #f1eee8; overflow: auto; overscroll-behavior: contain;
+  }
+  dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+  form { position: sticky; top: 0; z-index: 1; height: 0; display: flex; justify-content: flex-end; }
+  form button {
+    width: 44px; height: 44px; margin: 14px; flex: none; display: grid; place-items: center; border: 0;
+    border-radius: 50%; background: #2c2a27; color: inherit; cursor: pointer;
+  }
+  .body { padding: clamp(26px, 5vw, 52px); }
+  .split { display: grid; grid-template-columns: 270px 1fr; gap: 48px; align-items: start; }
+  video { width: 100%; height: auto; border-radius: 34px; background: #000; }
+  .text { max-width: 36rem; }
+  h2 { margin: 0 56px 16px 0; font-size: 2rem; line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; }
+  h3 { margin: 36px 0 8px; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; }
+  .text :global(p), .text :global(li) { color: #cbc6bd; text-wrap: pretty; }
+  .text :global(p) { margin: 0 0 16px; }
+  .text :global(ul) { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .text :global(strong) { color: #f1eee8; font-weight: 600; }
+  .text .stack { color: #a5a19a; font-size: 0.9375rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] { animation: in 240ms var(--ease); }
+    @keyframes in { from { opacity: 0; transform: translateY(16px); } }
+  }
+  @media (max-width: 800px) {
+    .split { grid-template-columns: 1fr; gap: 32px; }
+    video { max-width: 260px; margin: auto; }
+  }
+</style>

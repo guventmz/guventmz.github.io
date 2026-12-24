@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A · Same site, filled in</title>
+<style>
+:root{--g:#0f0e0c;--ink:#ece7df;--b:rgb(236 231 223/.72);--c:rgb(236 231 223/.52);--l:rgb(236 231 223/.14);--a:#5fa8ff}
+*{box-sizing:border-box;margin:0}body{background:var(--g);color:var(--ink);font:17px/1.55 -apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em}.w{max-width:1240px;margin:auto;padding:0 48px}
+nav{display:flex;justify-content:space-between;padding:26px 0;font-size:15px}nav b{font-weight:600}nav span{display:flex;gap:26px;color:var(--b)}nav a{text-decoration:none}
+h1{font-size:clamp(40px,5vw,72px);line-height:1.03;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(30px,3.2vw,46px);line-height:1.06;letter-spacing:-.03em;font-weight:600}
+p{color:var(--b);text-wrap:pretty}.m{font-size:14px;color:var(--c)}
+.hero{display:grid;padding-bottom:40px;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;min-height:800px;overflow:hidden}
+.hero p{margin-top:24px;max-width:30em;font-size:19px}.cta{display:inline-block;margin-top:34px;background:var(--ink);color:var(--g);padding:13px 22px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px}
+.ph{border-radius:46px;border:7px solid #000;outline:1px solid #333;overflow:hidden;width:300px;display:block}
+.pair{position:relative;height:690px}.pair .ph{position:absolute}.pair .ph:first-child{right:170px;top:36px}.pair .ph:last-child{right:0;top:0}
+section{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center;padding:110px 0;border-top:1px solid var(--l)}
+section p{margin-top:18px;max-width:29em}.m{margin-top:14px!important}
+svg text{font:500 17px -apple-system,system-ui;fill:var(--ink)}svg .s{font-weight:400;font-size:14px;fill:rgb(236 231 223/.6)}
+.nums{grid-template-columns:repeat(4,1fr);gap:32px}.nums b{display:block;font-size:52px;letter-spacing:-.04em;font-weight:600;line-height:1}.nums p{font-size:15px;margin-top:12px}
+@media(max-width:800px){.w{padding:0 22px}nav span a:not(:last-child){display:none}.hero,section{grid-template-columns:1fr;gap:44px}.hero{padding-top:36px}.pair{height:480px}.pair .ph{width:200px;border-radius:34px}.pair .ph:first-child{left:0;right:auto}section{padding:72px 0}.nums{grid-template-columns:1fr 1fr}}
+</style>
+<div class="w"><nav><b>Güven Temiz</b><span><a>GitHub</a><a>LinkedIn</a><a>Email</a></span></nav>
+<div class="hero"><div><h1>I build AI tools and the data systems underneath them.</h1><p>Senior data engineer in Istanbul. My text-to-SQL desk is used daily by Finance, Sales and Customer Success.</p><a class="cta" href="#desk">See how it works</a></div>
+<div class="pair"><img class="ph" src="m/pop36.png" alt="Popout"><img class="ph" src="m/kin24.png" alt="Kin"></div></div>
+<section id="desk"><div><h2>Self-serve data assistant</h2><p>Repeat questions run on SQL I checked. Only new ones reach the agent, so the weekly number is the same every week.</p><p class="m">In production, used daily</p></div>
+<svg viewBox="0 0 560 400" fill="none" stroke="#6b675f" stroke-width="1.5"><path d="M280 52C280 100 130 80 130 138M280 52C280 100 430 80 430 138M430 200C430 262 280 236 280 292"/><path d="M130 200C130 262 280 236 280 292V332" stroke="#5fa8ff" stroke-width="2.5"/><g stroke="none" text-anchor="middle"><text x="280" y="36">Business user</text><text x="130" y="164">Vetted SQL</text><text x="130" y="186" class="s">seen before</text><text x="430" y="164">LangGraph agent</text><text x="430" y="186" class="s">new question</text><rect x="190" y="288" width="180" height="34" fill="#0f0e0c"/><text x="280" y="311">Permission check</text><text x="280" y="358">Saved, scheduled, exported</text></g></svg></section>
+<section class="nums"><div><b>200+</b><p>pipelines maintained</p></div><div><b>34</b><p>new data domains in a quarter, goal was 10</p></div><div><b>−81%</b><p>runtime on selected jobs</p></div><div><b>−18%</b><p>AWS spend</p></div></section>
+<section><img class="ph" src="m/kin39.png" alt="Kin listening"><div><h2>Kin</h2><p>An iPhone agent that talks first. I wrote the tool loop myself: eleven tools, on-device speech, and you can interrupt it.</p><p class="m">In development</p></div></section>
+</div></html>

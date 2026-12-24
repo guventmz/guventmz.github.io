@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B · Ask</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0d0d0d;color:#f1eee8;font:17px/1.5 -apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);height:100vh;min-height:720px}
+.l{display:flex;flex-direction:column;padding:34px 44px 34px 48px}.l header b{font-weight:600}.l header p{color:#a5a19a;font-size:15px}
+.qs{margin:auto 0;display:grid;gap:4px}
+.qs button{all:unset;cursor:pointer;font-size:clamp(25px,2.35vw,36px);line-height:1.12;letter-spacing:-.03em;font-weight:600;color:#77736c;padding:11px 0;transition:color .16s}
+.qs button:hover{color:#bdb8af}.qs button[aria-selected=true]{color:#f1eee8}.qs button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.c{display:flex;gap:24px;font-size:15px}.c a{color:#c9c5bd;text-underline-offset:.25em;text-decoration-color:#555}
+.r{position:relative;margin:12px 12px 12px 0;border-radius:28px;overflow:hidden}
+.a{position:absolute;inset:0;padding:44px;display:none;flex-direction:column;justify-content:space-between}.a.on{display:flex}
+.a h2{font-size:clamp(28px,2.7vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:600;max-width:17em;text-wrap:balance;position:relative}
+.a footer{display:flex;justify-content:space-between;align-items:end;gap:24px;font-size:15px;position:relative}.a footer b{font-weight:600}
+.desk{background:#e9e4d8;color:#17150f}.kin{background:radial-gradient(circle at 50% 58%,#7fb0de,#3b679a 75%);color:#fff}.pop{background:#1b1c3a;color:#fff}.data{background:#d6f04a;color:#15180a}.sms{background:#f05a35;color:#1c0a04}
+.desk svg{width:100%;max-height:520px}.desk text{font:600 19px -apple-system,system-ui;fill:#17150f}.desk .s{font-weight:400;font-size:15px;fill:#5d574a}
+.face{position:absolute;left:50%;top:55%;width:min(340px,60%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:31%;background:linear-gradient(#a9cdf0,#5e93c7 55%,#3c6a9e);box-shadow:inset 0 0 0 1px #ffffff40}
+.face i{position:absolute;top:43%;width:10%;height:14%;background:#101820;border-radius:50%;animation:bl 5s infinite}.face i:nth-child(1){left:29%}.face i:nth-child(2){right:29%}.face i:after{content:"";position:absolute;right:16%;top:12%;width:36%;aspect-ratio:1;border-radius:50%;background:#fff}
+@keyframes bl{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.pop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}.pop:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#1b1c3a 12%,#1b1c3a00 42%,#1b1c3a00 78%,#1b1c3a)}.pop h2,.pop footer{z-index:2}
+.big{font-size:clamp(110px,17vw,260px);font-weight:600;letter-spacing:-.07em;line-height:.8}.row{display:flex;gap:44px}.row b{font-size:30px;letter-spacing:-.03em;display:block}
+.bars{display:grid;gap:18px;font-weight:600}.bars i{display:block;height:120px;background:#1c0a04;margin-bottom:8px}.bars div:last-child i{width:.42%;min-width:3px}
+@media(prefers-reduced-motion:reduce){.face i{animation:none}}
+@media(max-width:800px){.app{display:flex;flex-direction:column;height:auto}.l{padding:24px 22px 18px;gap:26px}.qs button{font-size:25px;padding:8px 0}.c{order:3}.r{margin:0 10px 10px;height:600px}.a{padding:26px}.row{gap:22px}.bars i{height:80px}}
+</style>
+<div class="app"><div class="l"><header><b>Güven Temiz</b><p>Senior data and AI engineer, Istanbul</p></header>
+<div class="qs" role="tablist"><button role="tab">Have you shipped AI to production?</button><button role="tab">Can you build an agent from scratch?</button><button role="tab">What about the data underneath?</button><button role="tab">Do you measure your models?</button><button role="tab">Do you care how it looks?</button></div>
+<div class="c"><a href="mailto:guvenntmz@gmail.com">Email</a><a>GitHub</a><a>LinkedIn</a></div></div>
+<div class="r">
+<div class="a desk"><h2>Yes. Finance, Sales and Customer Success use my data desk every day.</h2>
+<svg viewBox="60 0 580 400" fill="none" stroke="#17150f" stroke-width="2"><path d="M350 48C350 104 150 84 150 146M350 48C350 104 550 84 550 146M550 208C550 270 350 246 350 304" stroke="#9c9482"/><path d="M150 208C150 270 350 246 350 304V346" stroke-width="4"/><g stroke="none" text-anchor="middle"><text x="350" y="32">A question</text><text x="150" y="172">SQL I checked</text><text x="150" y="194" class="s">asked before</text><text x="550" y="172">LangGraph agent</text><text x="550" y="194" class="s">never asked</text><rect x="250" y="296" width="200" height="36" fill="#e9e4d8"/><text x="350" y="321">Permission check</text><text x="350" y="374">Same number every week</text></g></svg>
+<footer><b>Self-serve data assistant</b><span>Built alone</span></footer></div>
+<div class="a kin"><h2>I wrote Kin’s tool loop by hand. It lives on my iPhone and talks first.</h2><div class="face"><i></i><i></i></div><footer><b>Kin</b><span>11 tools, on-device speech</span></footer></div>
+<div class="a data"><h2>I keep 200+ pipelines running, more than 100 of them daily.</h2><div class="big">200+</div><footer class="row" style="justify-content:start"><span><b>34</b>new domains, goal 10</span><span><b>−81%</b>runtime, selected jobs</span><span><b>−18%</b>AWS spend</span></footer></div>
+<div class="a sms"><h2>F1 went from 61.9% to 97.4%. Then I made the model fit on a phone.</h2><div class="bars"><div><i></i>706 MB</div><div><i></i>3 MB</div></div><footer><b>Turkish SMS filter</b><span>Folds grouped by sender</span></footer></div>
+<div class="a pop"><img src="m/wave.png" alt="A surfer drawn in yellow contour lines"><h2>This is my surf trip, cut and drawn by an app I made.</h2><footer><b>Popout</b><span>All on device</span></footer></div>
+</div></div>
+<script>const b=[...document.querySelectorAll('.qs button')],a=[...document.querySelectorAll('.a')];function s(n){b.forEach((e,i)=>e.setAttribute('aria-selected',i===n));a.forEach((e,i)=>e.classList.toggle('on',i===n))}b.forEach((e,i)=>e.onclick=()=>{s(i);history.replaceState(0,'','#'+(i+1))});s((+location.hash.slice(1)||1)-1);onhashchange=()=>s((+location.hash.slice(1)||1)-1);onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){const n=(b.findIndex(x=>x.ariaSelected==='true')+d+5)%5;s(n);b[n].focus();e.preventDefault()}}</script></html>

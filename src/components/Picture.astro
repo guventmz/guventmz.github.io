@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import steps from "../media/kin/steps.png";
+import talk from "../media/kin/talk.png";
+import wave from "../media/popout/wave.svg?url";
+import type { AnswerId } from "../data/answers";
+
+interface Props {
+  id: AnswerId;
+}
+const { id } = Astro.props;
+---
+
+{id === "desk" && (
+  <svg class="flow" viewBox="40 0 620 400" fill="none" role="img" aria-label="A question asked before runs on checked SQL. A new question goes to a LangGraph agent. Both pass a permission check.">
+    <g stroke="#978d7a" stroke-width="2">
+      <path d="M350 48C350 104 550 84 550 146M550 208C550 270 350 246 350 296" />
+    </g>
+    <path d="M350 48C350 104 150 84 150 146M150 208C150 270 350 246 350 296M350 334V350" stroke="#17150f" stroke-width="4" />
+    <g text-anchor="middle">
+      <text x="350" y="32">A question</text>
+      <text x="150" y="172">SQL I checked</text>
+      <text x="150" y="196" class="s">asked before</text>
+      <text x="550" y="172">LangGraph agent</text>
+      <text x="550" y="196" class="s">never asked</text>
+      <text x="350" y="322">Permission check</text>
+      <text x="350" y="378">Saved, scheduled, exported</text>
+    </g>
+  </svg>
+)}
+{id === "kin" && (
+  <div class="phones">
+    <Image src={talk} loading="eager" alt="Kin telling me surfing is on my calendar and the reminder is set" />
+    <Image src={steps} loading="eager" alt="Kin's step log: added the event, added the reminder, saved the commitment" />
+  </div>
+)}
+{id === "data" && (
+  <dl class="nums">
+    <div><dt>new data domains, goal was 10</dt><dd>34</dd></div>
+    <div><dt>runtime on selected jobs</dt><dd>−81%</dd></div>
+    <div><dt>AWS spend</dt><dd>−18%</dd></div>
+  </dl>
+)}
+{id === "sms" && (
+  <div class="bars">
+    <div><i />706 MB</div>
+    <div><i />3 MB</div>
+  </div>
+)}
+{id === "popout" && <img class="wave" src={wave} width="912" height="1012" alt="A surfer in front of a breaking wave, drawn in yellow contour lines" />}
+
+<style>
+  .flow { width: 100%; max-height: min(520px, 56vh); margin-block: 24px; }
+  .flow text { font: 600 19px var(--font); fill: #17150f; }
+  .flow .s { font-weight: 400; font-size: 16px; fill: #5a5446; }
+
+  .phones { flex: 1; min-height: 0; margin: 8px 0; display: flex; justify-content: center; align-items: center; gap: clamp(12px, 2vw, 28px); }
+  .phones :global(img) { width: auto; height: auto; min-width: 0; max-width: calc(50% - 8px); max-height: 100%; border-radius: clamp(22px, 2.4vw, 36px); }
+
+  .nums { margin: auto 0; display: grid; gap: clamp(20px, 3.5vh, 38px); }
+  .nums div { display: flex; flex-direction: column-reverse; }
+  .nums dd { margin: 0; font-size: clamp(4rem, min(9vw, 13vh), 8.5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; }
+  .nums dt { margin-top: 8px; }
+
+  .bars { margin: auto 0; display: grid; gap: 22px; font-weight: 600; font-size: 1.25rem; }
+  .bars i { display: block; height: clamp(80px, 15vh, 140px); margin-bottom: 8px; background: #1c0a04; }
+  .bars div:last-child i { width: 0.42%; min-width: 3px; }
+
+  @media (max-width: 800px) {
+    .phones { flex: none; }
+    .phones :global(img) { width: calc(50% - 6px); max-height: none; }
+    .flow text { font-size: 25px; }
+    .flow .s { font-size: 22px; }
+  }
+
+  .wave { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+</style>
