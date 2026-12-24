@@ -21,4 +21,4 @@ A one-page engineering portfolio built with Astro. It features Kin, a self-serve
 - 2026-12-13 Calmer first screen: headline is the only big size, smaller project titles and icons, no project numbers, filled mail glyph, brighter intro (design-base review); pushed
 - 2026-12-13 Design-base pass on the rest of the page: Insider and Experiments get real headings, brighter diagram labels, tech lists inside How it works, stacked tool logos, review mark; pushed
 - 2026-12-24 Rebuilt the page as questions and answers on the `ask` branch (picked from docs/directions-2026-12-24): one coloured panel per answer, details behind a tap, plain page on phones
-- 2026-12-24 Polish on `ask`: one swipe moves one question, a new question for the internal AI tools, F1 before and after instead of file sizes, the Popout film plays, email at the end on phones. Not pushed
+- 2026-12-24 Polish on `ask`: one swipe moves one question, a new question for the internal AI tools, F1 before and after instead of file sizes (the 97.4% is the big model, so no size next to it), the Popout film plays, email at the end on phones. Not pushed

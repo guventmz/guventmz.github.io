@@ -38,7 +38,7 @@ const links = [
             </div>
             <Picture id={a.id} />
             <footer>
-              <span><b>{a.name}</b><br />{a.note}</span>
+              <span><b>{a.name}</b>{a.note && <><br />{a.note}</>}</span>
               <span class="actions">
                 {a.id === "popout" && (
                   <button class="play" aria-label="Pause film">

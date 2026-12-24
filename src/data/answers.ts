@@ -5,7 +5,7 @@ interface Answer {
   question: string;
   answer: string;
   name: string;
-  note: string;
+  note?: string;
   more?: string;
 }
 
@@ -46,7 +46,6 @@ export const answers: Answer[] = [
     question: "Do you measure your models?",
     answer: "Yes, and on senders the model has never seen.",
     name: "Turkish SMS filter",
-    note: "706 MB → 3 MB",
     more: "How it works",
   },
   {
