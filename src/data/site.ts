@@ -20,30 +20,30 @@ export const work = {
   toolsIntro: "Internal AI tools the whole data team uses daily, analysts and engineers alike.",
   tools: [
     {
-      marks: ["airflow", "powerbi"] as ToolMarkName[],
-      name: "MCP servers for Airflow and Power BI",
-      text: "Claude works with our pipelines and dashboards directly.",
+      marks: ["airflow"] as ToolMarkName[],
+      name: "MCP servers for MySQL, Airflow and Pentaho",
+      text: "Claude works with our databases and pipelines directly.",
     },
     {
       marks: ["review"] as ToolMarkName[],
-      name: "Auditing and review MCPs",
-      text: "Check pipelines and SQL before they ship.",
+      name: "AI pull-request reviews",
+      text: "Part of our Airflow delivery checks.",
     },
     {
-      marks: ["claude"] as ToolMarkName[],
-      name: "Claude Code skills",
-      text: "Playbooks for each tool, including one that moves Pentaho jobs to Python.",
+      marks: ["claude", "powerbi"] as ToolMarkName[],
+      name: "Claude Code plugins and skills",
+      text: "For inspecting Power BI reports, following warehouse conventions and migrating ETL jobs.",
     },
     {
       marks: ["databricks"] as ToolMarkName[],
-      name: "Databricks migration MCPs",
-      text: "Tooling for our move from MySQL to Databricks, where I'm the main engineer.",
+      name: "Databricks migration tooling",
+      text: "For our move from MySQL, now in its early stages. I'm the main engineer.",
     },
   ],
   items: [
     { figure: "34", text: "Data domains in one quarter, against a goal of ten." },
     { figure: "200+", text: "ETL pipelines I maintain, 100+ of them daily." },
-    { figure: "−81%", text: "Runtime on key jobs, from incremental loads." },
+    { figure: "−81%", text: "Runtime on selected jobs, from incremental loads." },
     { figure: "−18%", text: "AWS spend, while Airflow capacity grew." },
   ],
 };
