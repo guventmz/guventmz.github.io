@@ -15,57 +15,79 @@ const links = [
 ---
 
 <Base>
-  <main id="work">
-    <div class="side">
-      <header>
-        <h1>{site.name}</h1>
-        <p>{site.role}, {site.place}</p>
-      </header>
-      <div class="questions" role="tablist" aria-label="Questions" aria-orientation="vertical">
+  <div class="track" style={`--count: ${answers.length}`}>
+    <main id="work">
+      <div class="side">
+        <header>
+          <h1>{site.name}</h1>
+          <p>{site.role}, {site.place}</p>
+        </header>
+        <div class="questions" role="tablist" aria-label="Questions" aria-orientation="vertical">
+          {answers.map((a, i) => (
+            <button role="tab" id={`${a.id}-tab`} aria-controls={a.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{a.question}</button>
+          ))}
+        </div>
+        <nav aria-label="Contact">{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+      </div>
+      <div class="stage">
         {answers.map((a, i) => (
-          <button role="tab" id={`${a.id}-tab`} aria-controls={a.id} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{a.question}</button>
+          <section id={a.id} class:list={["answer", a.id, { on: i === 0 }]}>
+            <div class="say">
+              <h2>{a.question}</h2>
+              <p>{a.answer}</p>
+            </div>
+            <Picture id={a.id} />
+            <footer>
+              <span><b>{a.name}</b><br />{a.note}</span>
+              <span class="actions">
+                {a.id === "popout" && (
+                  <button class="play" aria-label="Pause film">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                      <path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="resume" d="M8 5l11 7-11 7z" />
+                    </svg>
+                  </button>
+                )}
+                {a.more && <button class="how" data-open={`${a.id}-details`} aria-label={`${a.more}: ${a.name}`}>{a.more}</button>}
+              </span>
+            </footer>
+          </section>
         ))}
       </div>
-      <nav aria-label="Contact">{links.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
-    </div>
-    <div class="stage">
-      {answers.map((a, i) => (
-        <section id={a.id} class:list={["answer", a.id, { on: i === 0 }]}>
-          <div class="say">
-            <h2>{a.question}</h2>
-            <p>{a.answer}</p>
-          </div>
-          <Picture id={a.id} />
-          <footer>
-            <span><b>{a.name}</b><br />{a.note}</span>
-            <button class="how" data-open={`${a.id}-details`} aria-label={`How ${a.name} works`}>How it works</button>
-          </footer>
-        </section>
-      ))}
-    </div>
-  </main>
-  {answers.map((a) => <Details id={a.id} name={a.name} />)}
+      <p class="end">Anything else?<a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </main>
+    <div class="stops" aria-hidden="true">{answers.map((_, i) => <i style={`--i: ${i}`} />)}</div>
+  </div>
+  {answers.filter((a) => a.more).map((a) => <Details id={a.id} name={a.name} />)}
 </Base>
 
 <script>
   const tabs = [...document.querySelectorAll<HTMLButtonElement>("[role=tab]")];
   const panels = [...document.querySelectorAll<HTMLElement>(".answer")];
+  const stops = [...document.querySelectorAll<HTMLElement>(".stops i")];
   const wide = matchMedia("(min-width: 801px)");
+  // Where the page scrolls question by question: keep in step with the media query in the styles.
+  const paged = matchMedia("(min-width: 801px) and (min-height: 640px)");
+  let current = 0;
 
   function show(n: number) {
+    if (n === current) return;
+    panels[n].style.setProperty("--from", n > current ? "100%" : "-100%");
+    current = n;
     tabs.forEach((t, i) => {
       t.setAttribute("aria-selected", String(i === n));
       t.tabIndex = i === n ? 0 : -1;
     });
     panels.forEach((p, i) => p.classList.toggle("on", i === n));
+    history.replaceState(null, "", `#${panels[n].id}`);
+    playFilm();
+  }
+  function go(n: number) {
+    show(n);
+    if (paged.matches) scrollTo({ top: stops[n].offsetTop, behavior: "instant" });
   }
   const fromHash = () => {
     const n = panels.findIndex((p) => `#${p.id}` === location.hash);
-    if (n >= 0) show(n);
-  };
-  const pick = (n: number) => {
-    show(n);
-    history.replaceState(null, "", `#${panels[n].id}`);
+    if (n >= 0) go(n);
   };
 
   // Tab roles only where the tabs are on screen; on a phone the answers are a plain page.
@@ -81,16 +103,89 @@ const links = [
     });
 
   tabs.forEach((t, i) => {
-    t.addEventListener("click", () => pick(i));
+    t.addEventListener("click", () => go(i));
     t.addEventListener("keydown", (e) => {
       const last = tabs.length - 1;
       const to = { ArrowDown: i === last ? 0 : i + 1, ArrowUp: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
       if (to === undefined) return;
       e.preventDefault();
-      pick(to);
-      tabs[to].focus();
+      go(to);
+      tabs[to].focus({ preventScroll: true });
     });
   });
+
+  addEventListener(
+    "scroll",
+    () => {
+      if (!paged.matches) return;
+      const n = Math.round(scrollY / stops[1].offsetTop);
+      show(Math.max(0, Math.min(panels.length - 1, n)));
+    },
+    { passive: true },
+  );
+
+  // One swipe or wheel turn moves one question. Fading momentum is ignored; a new push or a steady scroll moves on.
+  let ticks: { t: number; d: number }[] = [];
+  let steppedAt = -Infinity;
+  let armed = true;
+  let moved = 0;
+  const mean = (from: number, to: number) => {
+    const d = ticks.filter((k) => k.t > from && k.t <= to).map((k) => Math.abs(k.d));
+    return d.length ? d.reduce((a, b) => a + b) / d.length : Infinity;
+  };
+  document.querySelector("main")!.addEventListener(
+    "wheel",
+    (e) => {
+      if (!paged.matches || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const t = e.timeStamp;
+      const d = e.deltaY * (e.deltaMode === WheelEvent.DOM_DELTA_LINE ? 30 : 1);
+      const last = ticks.at(-1);
+      const gap = last ? t - last.t : Infinity;
+      // After a short gap a weaker push is the same momentum, delayed by a slow frame.
+      if (!last || gap > 400 || (gap > 160 && Math.abs(d) >= Math.abs(last.d)) || last.d * d < 0) {
+        ticks = [];
+        armed = true;
+        moved = 0;
+      }
+      ticks = [...ticks.filter((k) => t - k.t < 200), { t, d }];
+      moved += d;
+      const recent = mean(t - 80, t);
+      const pushed = armed ? t - steppedAt > 250 : t - steppedAt > 450 && recent >= 4 && recent >= mean(t - 200, t - 80);
+      if (!pushed || Math.abs(moved) < 10) return;
+      const to = current + Math.sign(d);
+      steppedAt = t;
+      armed = false;
+      moved = 0;
+      if (panels[to]) go(to);
+    },
+    { passive: false },
+  );
+
+  const film = document.querySelector<HTMLVideoElement>(".film")!;
+  const filmPanel = film.closest<HTMLElement>(".answer")!;
+  const playButton = document.querySelector<HTMLButtonElement>(".play")!;
+  let filmWanted = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let filmInView = false;
+
+  function playFilm() {
+    const visible = filmInView && (!wide.matches || filmPanel.classList.contains("on"));
+    if (filmWanted && visible) film.play().catch(() => {});
+    else film.pause();
+    playButton.classList.toggle("paused", !filmWanted);
+    playButton.setAttribute("aria-label", filmWanted ? "Pause film" : "Play film");
+  }
+  playButton.addEventListener("click", () => {
+    filmWanted = !filmWanted;
+    playFilm();
+  });
+  new IntersectionObserver(
+    ([e]) => {
+      filmInView = e.isIntersecting;
+      playFilm();
+    },
+    { threshold: 0.3 },
+  ).observe(film);
 
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-open]")) {
     const d = document.getElementById(b.dataset.open!) as HTMLDialogElement;
@@ -100,9 +195,15 @@ const links = [
   }
 
   document.documentElement.classList.add("js");
+  if (paged.matches) history.scrollRestoration = "manual";
   roles();
+  playFilm();
   fromHash();
-  wide.addEventListener("change", roles);
+  wide.addEventListener("change", () => {
+    roles();
+    playFilm();
+  });
+  paged.addEventListener("change", () => go(current));
   addEventListener("hashchange", fromHash);
 </script>
 
@@ -112,7 +213,9 @@ const links = [
   header p { margin: 0; color: #a5a19a; }
   nav { display: flex; gap: 24px; }
   nav a { padding-block: 10px; }
-  .questions { display: none; }
+  .questions, .stops { display: none; }
+  .end { margin: 0; padding: 34px 22px 64px; font-size: 1.75rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.03em; }
+  .end a { display: block; width: fit-content; margin-top: 6px; font-size: 1.1875rem; font-weight: 400; letter-spacing: 0; }
 
   .stage { display: grid; gap: 10px; padding: 0 10px 10px; }
   .answer {
@@ -120,6 +223,7 @@ const links = [
     display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
   }
   .desk { background: #e9e4d8; color: #17150f; }
+  .tools { background: #f3b4c6; color: #210b13; }
   .kin { background: radial-gradient(circle at 50% 58%, #4f80b3, #2b5280 75%); color: #fff; }
   .data { background: #d6f04a; color: #15180a; }
   .sms { background: #f05a35; color: #1c0a04; }
@@ -129,14 +233,22 @@ const links = [
   .say p { margin: 0; font-size: clamp(1.75rem, 2.7vw, 2.625rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; max-width: 17em; text-wrap: balance; }
   footer { display: flex; justify-content: space-between; align-items: end; gap: 20px; font-size: 1rem; line-height: 1.4; }
   footer b { font-weight: 600; }
-  .popout footer { margin: 0 -26px -26px; padding: 22px 26px 26px; background: #1b2340; }
   .how {
     display: none; min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; white-space: nowrap;
     background: #17150f; color: #fff; font: 600 1rem var(--font); cursor: pointer; transition: transform 120ms var(--ease);
   }
   .how:active { transform: scale(0.97); }
+  .actions { display: flex; gap: 8px; }
+  .play {
+    display: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; place-items: center;
+    background: #3a4365; color: #fff; cursor: pointer; transition: transform 120ms var(--ease);
+  }
+  .play:active { transform: scale(0.9); }
+  .play .resume, .play.paused .pause { display: none; }
+  .play.paused .resume { display: inline; }
   .kin .how, .popout .how { background: #fff; color: #17150f; }
   :global(.js) .how { display: block; }
+  :global(.js) .play { display: grid; }
 
   @media (min-width: 801px) {
     :global(.js) main { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); height: 100dvh; min-height: 640px; }
@@ -148,10 +260,26 @@ const links = [
     }
     .questions button:hover { color: #c4bfb6; }
     .questions button[aria-selected="true"] { color: #f1eee8; }
-    :global(.js) .stage { display: block; position: relative; padding: 0; margin: 12px 12px 12px 0; }
-    :global(.js) .answer { position: absolute; inset: 0; min-height: 0; padding: clamp(28px, 3vw, 44px); visibility: hidden; opacity: 0; }
-    :global(.js) .answer.on { visibility: visible; opacity: 1; transition: opacity 180ms var(--ease); }
+    :global(.js) .stage { display: block; position: relative; padding: 0; margin: 12px 12px 12px 0; border-radius: 28px; overflow: hidden; }
+    :global(.js) .answer { position: absolute; inset: 0; min-height: 0; padding: clamp(28px, 3vw, 44px); visibility: hidden; transition: visibility 0s 260ms; }
+    :global(.js) .answer.on { visibility: visible; z-index: 1; transition: none; animation: arrive 260ms var(--ease); }
+    :global(.js) .end { display: none; }
     :global(.js) .say h2 { display: none; }
-    .popout footer { margin: 0 calc(-1 * clamp(28px, 3vw, 44px)) calc(-1 * clamp(28px, 3vw, 44px)); padding: 22px clamp(28px, 3vw, 44px) clamp(28px, 3vw, 44px); }
+  }
+
+  @keyframes arrive { from { transform: translateY(var(--from, 0)); } }
+  @keyframes fade { from { opacity: 0; } }
+  @media (min-width: 801px) and (prefers-reduced-motion: reduce) {
+    :global(.js) .answer.on { animation-name: fade; }
+  }
+
+  /* Main stays put while the page scrolls under it; every 400px is the next question. */
+  @media (min-width: 801px) and (min-height: 640px) {
+    :global(html.js) { scroll-snap-type: y mandatory; scrollbar-width: none; }
+    :global(html:has(dialog[open])) { overflow: hidden; }
+    :global(.js) .track { position: relative; height: calc(100dvh + (var(--count) - 1) * 400px); }
+    :global(.js) main { position: sticky; top: 0; }
+    :global(.js) .stops { display: block; }
+    .stops i { position: absolute; top: calc(var(--i) * 400px); left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
   }
 </style>

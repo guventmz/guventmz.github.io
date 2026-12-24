@@ -1,6 +1,6 @@
 # Portfolio
 
-My personal site: one static page built with Astro, TypeScript and plain CSS. There's no backend, no tracking and about 1 kB of JavaScript, used to play videos only while they're on screen.
+My personal site: one static page built with Astro, TypeScript and plain CSS. There's no backend, no tracking and a little JavaScript, used to move between questions and play the film only while it's on screen.
 
 ## Run
 
@@ -18,32 +18,23 @@ npm run preview    # serves dist/ the way visitors see it, with placeholders hid
 
 | What | Where |
 |---|---|
-| Name, email, links, CV, and the "At Insider" list | `src/data/site.ts` |
-| Featured projects | `src/content/projects/*.md` |
+| The questions, answers and their order | `src/data/answers.ts` |
+| The picture for each answer | `src/components/Picture.astro` |
+| What opens behind "How it works" | `src/components/Details.astro` |
+| Name, email, links, CV, team tools and the three numbers | `src/data/site.ts` |
+| Project write-ups | `src/content/projects/*.md` |
 | Experiments | `src/content/experiments/*.md` |
 | Videos, images and posters | `src/media/<project>/` (see `MEDIA.md`) |
-| Colours, type scale and spacing | `src/styles/global.css` |
-| Project figures | `src/components/KinLoop.astro`, `Diagram.astro`, `Moments.astro` |
+| Colours, layout and scrolling | `src/pages/index.astro` |
 | Social preview image | `src/pages/og.png.ts`, rendered at build time |
 
-## Add a project
+## Add a question
 
-1. Copy `src/content/projects/popout.md` to a new file and edit the frontmatter.
-   - `order` sets its number and position.
-   - `figure` picks the drawing that explains it (`kin`, `desk` or `popout`; add a component for a new one).
-   - `layout` (`phone` or `pair`) arranges its videos once they exist.
-   - `story` holds four short lines: problem, built, hard, result.
-   - `media` lists files under `src/media/`.
-2. The Markdown body is the "How it works" list: three to five bold-led points.
-3. Drop the media files in. The schema in `src/content.config.ts` fails the build if a field is missing.
+1. Add an entry to `src/data/answers.ts`. Its place in the list is its place on the page. Leave out `more` if nothing opens.
+2. Draw its picture in `Picture.astro` and give the panel a colour in `index.astro`.
+3. If it has `more`, say what opens in `Details.astro`.
 
-An experiment is just frontmatter. `figure` picks one of the small drawings in `src/components/Figure.astro`.
-
-## Media rule
-
-A media item shows only when its file exists. Missing files appear as placeholders in `npm run dev` and are left out of the build.
-
-Until a project has a recording, its figure fills the stage under the title. Once a recording exists, the video takes the stage and the figure moves below the four facts, so both stay on the page.
+On a wide window one swipe, wheel turn or arrow key moves one question. On a phone the answers are a plain page.
 
 ## Deploy
 

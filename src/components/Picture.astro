@@ -1,14 +1,22 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import steps from "../media/kin/steps.png";
 import talk from "../media/kin/talk.png";
-import wave from "../media/popout/wave.svg?url";
+import film from "../media/popout/film.mp4?url";
+import filmStill from "../media/popout/film.png";
 import type { AnswerId } from "../data/answers";
+import { work } from "../data/site";
 
 interface Props {
   id: AnswerId;
 }
 const { id } = Astro.props;
+const still = await getImage({ src: filmStill, format: "webp" });
+const tools = ["MySQL", "Airflow", "Pentaho", "Power BI"];
+const scores = [
+  { value: "61.9%", label: "F1 out of the box" },
+  { value: "97.4%", label: "F1 after I trained it" },
+];
 ---
 
 {id === "desk" && (
@@ -28,6 +36,15 @@ const { id } = Astro.props;
     </g>
   </svg>
 )}
+{id === "tools" && (
+  <svg class="reach" viewBox="0 0 620 400" role="img" aria-label="Claude reaching MySQL, Airflow, Pentaho and Power BI">
+    <g fill="none" stroke="currentColor" stroke-width="3">
+      {tools.map((_, i) => <path d={`M168 200C250 200 230 ${50 + i * 100} 336 ${50 + i * 100}`} />)}
+    </g>
+    <path transform="translate(8 128) scale(6)" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" />
+    {tools.map((t, i) => <text x="356" y={67 + i * 100}>{t}</text>)}
+  </svg>
+)}
 {id === "kin" && (
   <div class="phones">
     <Image src={talk} loading="eager" alt="Kin telling me surfing is on my calendar and the reminder is set" />
@@ -36,18 +53,15 @@ const { id } = Astro.props;
 )}
 {id === "data" && (
   <dl class="nums">
-    <div><dt>new data domains, goal was 10</dt><dd>34</dd></div>
-    <div><dt>runtime on selected jobs</dt><dd>−81%</dd></div>
-    <div><dt>AWS spend</dt><dd>−18%</dd></div>
+    {work.items.map((item) => <div><dt>{item.text}</dt><dd>{item.figure}</dd></div>)}
   </dl>
 )}
 {id === "sms" && (
-  <div class="bars">
-    <div><i />706 MB</div>
-    <div><i />3 MB</div>
-  </div>
+  <dl class="nums scores">
+    {scores.map((s) => <div><dt>{s.label}</dt><dd>{s.value}<i style={`--score: ${s.value}`} /></dd></div>)}
+  </dl>
 )}
-{id === "popout" && <img class="wave" src={wave} width="912" height="1012" alt="A surfer in front of a breaking wave, drawn in yellow contour lines" />}
+{id === "popout" && <video class="film" src={film} poster={still.src} width="896" height="1424" muted loop playsinline preload="none" aria-label="My surf film: surfers on breaking waves, drawn in yellow contour lines" />}
 
 <style>
   .flow { width: 100%; max-height: min(520px, 56vh); margin-block: 24px; }
@@ -60,11 +74,13 @@ const { id } = Astro.props;
   .nums { margin: auto 0; display: grid; gap: clamp(20px, 3.5vh, 38px); }
   .nums div { display: flex; flex-direction: column-reverse; }
   .nums dd { margin: 0; font-size: clamp(4rem, min(9vw, 13vh), 8.5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; }
-  .nums dt { margin-top: 8px; }
+  .nums dt { margin-top: 8px; text-wrap: balance; }
 
-  .bars { margin: auto 0; display: grid; gap: 22px; font-weight: 600; font-size: 1.25rem; }
-  .bars i { display: block; height: clamp(80px, 15vh, 140px); margin-bottom: 8px; background: #1c0a04; }
-  .bars div:last-child i { width: 0.42%; min-width: 3px; }
+  .scores { gap: clamp(28px, 6vh, 60px); }
+  .scores i { display: block; height: clamp(18px, 3.4vh, 30px); margin: clamp(14px, 2.2vh, 22px) 0 4px; background: linear-gradient(currentColor, currentColor) 0 / var(--score) 100% no-repeat rgb(28 10 4 / 0.16); }
+
+  .reach { width: 100%; max-height: min(480px, 54vh); margin-block: 24px; fill: currentColor; }
+  .reach text { font: 600 48px var(--font); letter-spacing: -0.03em; }
 
   @media (max-width: 800px) {
     .phones { flex: none; }
@@ -73,5 +89,8 @@ const { id } = Astro.props;
     .flow .s { font-size: 22px; }
   }
 
-  .wave { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  .film {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%;
+    mask-image: linear-gradient(transparent 17%, #000 32%, #000 74%, transparent 90%);
+  }
 </style>

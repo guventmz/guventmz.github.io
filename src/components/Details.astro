@@ -43,13 +43,8 @@ const still = clip && poster(clip.file);
           <p class="stack">{e.data.stack.join(", ")}</p>
         </>
       ))}
-      {id === "data" && (
-        <>
-          <p>{work.toolsIntro}</p>
-          <ul>{work.tools.map((t) => <li><strong>{t.name}.</strong> {t.text}</li>)}</ul>
-          <h3>Pipelines</h3>
-          <ul>{work.items.map((i) => <li><strong>{i.figure}</strong> {i.text}</li>)}</ul>
-        </>
+      {id === "tools" && (
+        <ul>{work.tools.map((t) => <li><strong>{t.name}.</strong> {t.text}</li>)}</ul>
       )}
     </div>
   </div>

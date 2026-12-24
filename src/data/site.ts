@@ -13,9 +13,6 @@ export const site = {
 };
 
 export const work = {
-  employer: "Insider One",
-  since: "2021",
-  toolsIntro: "Internal AI tools the whole data team uses daily, analysts and engineers alike.",
   tools: [
     {
       name: "MCP servers for MySQL, Airflow and Pentaho",
@@ -35,9 +32,8 @@ export const work = {
     },
   ],
   items: [
-    { figure: "34", text: "Data domains in one quarter, against a goal of ten." },
-    { figure: "200+", text: "ETL pipelines I maintain, 100+ of them daily." },
-    { figure: "−81%", text: "Runtime on selected jobs, from incremental loads." },
-    { figure: "−18%", text: "AWS spend, while Airflow capacity grew." },
+    { figure: "34", text: "new data domains in a quarter, goal was 10" },
+    { figure: "−81%", text: "runtime on selected jobs, from incremental loads" },
+    { figure: "−18%", text: "AWS spend, while Airflow capacity grew" },
   ],
 };

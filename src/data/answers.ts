@@ -1,4 +1,4 @@
-export type AnswerId = "desk" | "kin" | "data" | "sms" | "popout";
+export type AnswerId = "desk" | "tools" | "kin" | "data" | "sms" | "popout";
 
 interface Answer {
   id: AnswerId;
@@ -6,15 +6,25 @@ interface Answer {
   answer: string;
   name: string;
   note: string;
+  more?: string;
 }
 
 export const answers: Answer[] = [
   {
     id: "desk",
     question: "Have you shipped AI to production?",
-    answer: "Yes. Finance, Sales and Customer Success use my data desk every day.",
+    answer: "Yes. Finance, Sales and Customer Success use my assistant every day.",
     name: "Self-serve data assistant",
     note: "Built alone",
+    more: "How it works",
+  },
+  {
+    id: "tools",
+    question: "Does your team use what you build?",
+    answer: "Every day. Analysts and engineers work with MCP servers and skills I built.",
+    name: "Internal AI tools",
+    note: "Insider One",
+    more: "More",
   },
   {
     id: "kin",
@@ -22,6 +32,7 @@ export const answers: Answer[] = [
     answer: "I wrote Kin’s tool loop myself. It lives on my iPhone and talks first.",
     name: "Kin",
     note: "In development",
+    more: "How it works",
   },
   {
     id: "data",
@@ -33,9 +44,10 @@ export const answers: Answer[] = [
   {
     id: "sms",
     question: "Do you measure your models?",
-    answer: "F1 went from 61.9% to 97.4%. Then I made the model fit on a phone.",
+    answer: "Yes, and on senders the model has never seen.",
     name: "Turkish SMS filter",
-    note: "On my phone daily",
+    note: "706 MB → 3 MB",
+    more: "How it works",
   },
   {
     id: "popout",
@@ -43,5 +55,6 @@ export const answers: Answer[] = [
     answer: "This is my surf trip, cut and drawn by an app I made.",
     name: "Popout",
     note: "All on device",
+    more: "How it works",
   },
 ];
