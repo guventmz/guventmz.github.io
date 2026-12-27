@@ -6,5 +6,5 @@ more: It read Reddit, Hacker News, GitHub and Product Hunt on a schedule. A smal
 figure: triage
 stack: [Python, SQLite, Claude, launchd, local TTS]
 year: "2026"
-status: Retired
+status: Being rebuilt
 ---

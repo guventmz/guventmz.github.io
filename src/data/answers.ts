@@ -31,7 +31,7 @@ export const answers: Answer[] = [
     question: "How do you know the model is right?",
     answer: "I graded 127 of its picks by hand, then tested changes against them.",
     name: "Opportunity Radar",
-    note: "Found ideas worth building, now retired",
+    note: "Finds ideas worth building",
     more: "How I test",
   },
   {

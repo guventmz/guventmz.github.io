@@ -27,3 +27,4 @@ A one-page engineering portfolio built with Astro. It features Kin, a self-serve
 - 2026-12-27 Redrew the Popout film sharp: cut again from the original phone recording at 1440×2288. Published to guventmz.github.io
 - 2026-12-27 Added an Opportunity Radar panel ("Who checks the model's work?") with the judged/checked/kept numbers from its database, plus details behind a tap. Radar was in the content files but shown nowhere. Published to guventmz.github.io
 - 2026-12-27 Six sharper questions: what shipped, what broke, how I test, built from scratch, what the team relies on, how it looks. The pipeline numbers and SMS scores moved behind a tap. Published to guventmz.github.io
+- 2026-12-27 Radar no longer says retired; Güven plans to bring it back. Published to guventmz.github.io
