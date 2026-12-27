@@ -15,10 +15,7 @@ const project =
   : id === "popout" ? await getEntry("projects", "popout")
   : undefined;
 const Body = project && (await render(project)).Content;
-const experiments =
-  id === "sms" ? [await getEntry("experiments", "sms"), await getEntry("experiments", "kompass")]
-  : id === "radar" ? [await getEntry("experiments", "radar")]
-  : [];
+const experiments = id === "radar" ? await Promise.all((["radar", "sms", "kompass"] as const).map((e) => getEntry("experiments", e))) : [];
 const clip = project?.data.media.find((m) => videoUrl(m.file));
 const still = clip && poster(clip.file);
 ---
@@ -30,7 +27,7 @@ const still = clip && poster(clip.file);
       <video src={videoUrl(clip.file)} poster={still?.src} width="588" height="1280" controls playsinline preload="none" aria-label={clip.alt} />
     )}
     <div class="text">
-      <h2>{name}</h2>
+      <h2>{id === "broke" ? "One question, two answers" : name}</h2>
       {project && (
         <>
           <p>{project.data.summary}</p>
@@ -45,8 +42,21 @@ const still = clip && poster(clip.file);
           <p class="stack">{e.data.stack.join(", ")}</p>
         </>
       ))}
-      {id === "tools" && (
-        <ul>{work.tools.map((t) => <li><strong>{t.name}.</strong> {t.text}</li>)}</ul>
+      {id === "broke" && (
+        <>
+          <p>A number a team reports every week has to be the same number every week. My first version was a chatbot, and the model could answer the same question with different SQL.</p>
+          <ul>
+            <li><strong>Recurring reports left the model.</strong> They run on SQL templates I wrote and checked.</li>
+            <li><strong>The agent kept the open questions.</strong> It only handles what nobody has asked before, with context for one business domain at a time.</li>
+            <li><strong>The chatbot became a web app.</strong> People save, schedule and export a report instead of asking again.</li>
+          </ul>
+        </>
+      )}
+      {id === "team" && (
+        <>
+          <dl>{work.items.map((i) => <div><dd>{i.figure}</dd><dt>{i.text}</dt></div>)}</dl>
+          <ul>{work.tools.map((t) => <li><strong>{t.name}.</strong> {t.text}</li>)}</ul>
+        </>
       )}
     </div>
   </div>
@@ -74,6 +84,10 @@ const still = clip && poster(clip.file);
   .text :global(ul) { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 14px; }
   .text :global(strong) { color: #f1eee8; font-weight: 600; }
   .text .stack { color: #a5a19a; font-size: 0.9375rem; }
+  dl { margin: 0 0 32px; display: grid; gap: 14px; }
+  dl div { display: grid; grid-template-columns: 6.5rem 1fr; align-items: baseline; }
+  dd { margin: 0; font-size: 2rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
+  dt { color: #cbc6bd; }
   @media (prefers-reduced-motion: no-preference) {
     dialog[open] { animation: in 240ms var(--ease); }
     @keyframes in { from { opacity: 0; transform: translateY(16px); } }
