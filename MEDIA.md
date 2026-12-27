@@ -28,7 +28,7 @@ Turn on Do Not Disturb and hide personal notifications before recording. Use mad
 
 | File | What to show | Size | Length |
 |---|---|---|---|
-| `src/media/popout/film.mp4` (done) | The silent loop on the page: three surf shots cut from `app.mp4`, with the lines redrawn sharp at twice the size. `film.png` is its first frame. | 896×1424 | 6 s |
+| `src/media/popout/film.mp4` (done) | The silent loop on the page: three surf shots cut from the original phone recording (not the smaller `app.mp4`), with the lines redrawn from its brightness at about three times the size, 12 drawings a second like the app. `film.png` is its first frame. | 1440×2288 | 6 s |
 | `src/media/popout/app.mp4` (done) | Picking a look, the film playing, trimming, rendering and landing on Today. | iPhone screen recording, portrait | about 85 s |
 
 ## Self-serve data assistant

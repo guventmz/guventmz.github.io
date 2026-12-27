@@ -24,3 +24,4 @@ A one-page engineering portfolio built with Astro. It features Kin, a self-serve
 - 2026-12-24 Polish on `ask`: one swipe moves one question, a new question for the internal AI tools, F1 before and after instead of file sizes (the 97.4% is the big model, so no size next to it), the Popout film plays, email at the end on phones. Not pushed
 - 2026-12-24 Merged `ask` into `main` and published it to guventmz.github.io
 - 2026-12-27 Fixed the old answer's text showing through the new panel when scrolling backwards (each panel now stacks on its own). Published to guventmz.github.io
+- 2026-12-27 Redrew the Popout film sharp: cut again from the original phone recording at 1440×2288. Published to guventmz.github.io
