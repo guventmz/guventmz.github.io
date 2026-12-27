@@ -17,6 +17,11 @@ const scores = [
   { value: "61.9%", label: "F1 out of the box" },
   { value: "97.4%", label: "F1 after I trained it" },
 ];
+const funnel = [
+  { value: "50,515", label: "posts judged", share: 100 },
+  { value: "6,192", label: "doubtful, checked by an LLM", share: 12.3 },
+  { value: "2,396", label: "kept", share: 4.7 },
+];
 ---
 
 {id === "desk" && (
@@ -61,6 +66,11 @@ const scores = [
     {scores.map((s) => <div><dt>{s.label}</dt><dd>{s.value}<i style={`--score: ${s.value}`} /></dd></div>)}
   </dl>
 )}
+{id === "radar" && (
+  <dl class="nums scores funnel">
+    {funnel.map((s) => <div><dt>{s.label}</dt><dd>{s.value}<i style={`--score: ${s.share}%`} /></dd></div>)}
+  </dl>
+)}
 {id === "popout" && <video class="film" src={film} poster={still.src} width="896" height="1424" muted loop playsinline preload="none" aria-label="My surf film: surfers on breaking waves, drawn in yellow contour lines" />}
 
 <style>
@@ -78,6 +88,10 @@ const scores = [
 
   .scores { gap: clamp(28px, 6vh, 60px); }
   .scores i { display: block; height: clamp(18px, 3.4vh, 30px); margin: clamp(14px, 2.2vh, 22px) 0 4px; background: linear-gradient(currentColor, currentColor) 0 / var(--score) 100% no-repeat rgb(28 10 4 / 0.16); }
+
+  .funnel { gap: clamp(18px, 3.6vh, 40px); }
+  .funnel dd { font-size: clamp(3rem, min(6.4vw, 9vh), 6rem); }
+  .funnel i { height: clamp(12px, 2.2vh, 20px); margin-top: clamp(10px, 1.6vh, 16px); background-color: rgb(24 14 48 / 0.16); }
 
   .reach { width: 100%; max-height: min(480px, 54vh); margin-block: 24px; fill: currentColor; }
   .reach text { font: 600 48px var(--font); letter-spacing: -0.03em; }

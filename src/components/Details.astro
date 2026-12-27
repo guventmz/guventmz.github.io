@@ -16,7 +16,9 @@ const project =
   : undefined;
 const Body = project && (await render(project)).Content;
 const experiments =
-  id === "sms" ? [await getEntry("experiments", "sms"), await getEntry("experiments", "kompass")] : [];
+  id === "sms" ? [await getEntry("experiments", "sms"), await getEntry("experiments", "kompass")]
+  : id === "radar" ? [await getEntry("experiments", "radar")]
+  : [];
 const clip = project?.data.media.find((m) => videoUrl(m.file));
 const still = clip && poster(clip.file);
 ---
@@ -38,7 +40,7 @@ const still = clip && poster(clip.file);
       )}
       {experiments.map((e) => e && (
         <>
-          {e.id !== "sms" && <h3>{e.data.title}</h3>}
+          {e.id !== id && <h3>{e.data.title}</h3>}
           <p>{e.data.more ?? e.data.summary}</p>
           <p class="stack">{e.data.stack.join(", ")}</p>
         </>

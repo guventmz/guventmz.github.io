@@ -1,4 +1,4 @@
-export type AnswerId = "desk" | "tools" | "kin" | "data" | "sms" | "popout";
+export type AnswerId = "desk" | "tools" | "kin" | "radar" | "data" | "sms" | "popout";
 
 interface Answer {
   id: AnswerId;
@@ -32,6 +32,14 @@ export const answers: Answer[] = [
     answer: "I wrote Kin’s tool loop myself. It lives on my iPhone and talks first.",
     name: "Kin",
     note: "In development",
+    more: "How it works",
+  },
+  {
+    id: "radar",
+    question: "Who checks the model’s work?",
+    answer: "Code decides, and a second model checks only the doubtful posts.",
+    name: "Opportunity Radar",
+    note: "Ran for 12 weeks, now retired",
     more: "How it works",
   },
   {

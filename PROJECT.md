@@ -25,3 +25,4 @@ A one-page engineering portfolio built with Astro. It features Kin, a self-serve
 - 2026-12-24 Merged `ask` into `main` and published it to guventmz.github.io
 - 2026-12-27 Fixed the old answer's text showing through the new panel when scrolling backwards (each panel now stacks on its own). Published to guventmz.github.io
 - 2026-12-27 Redrew the Popout film sharp: cut again from the original phone recording at 1440×2288. Published to guventmz.github.io
+- 2026-12-27 Added an Opportunity Radar panel ("Who checks the model's work?") with the judged/checked/kept numbers from its database, plus details behind a tap. Radar was in the content files but shown nowhere. Published to guventmz.github.io
